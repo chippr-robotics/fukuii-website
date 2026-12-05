@@ -98,7 +98,8 @@ function initCountUp() {
         const start = performance.now();
         const ease = (t) => 1 - Math.pow(1 - t, 3);
         const tick = (now) => {
-            const t = Math.min(1, (now - start) / duration);
+            // A rAF timestamp can precede `start`; clamp so the count never goes negative.
+            const t = Math.max(0, Math.min(1, (now - start) / duration));
             const value = Math.floor(target * ease(t));
             el.textContent = value.toLocaleString();
             if (t < 1) requestAnimationFrame(tick);
@@ -106,6 +107,10 @@ function initCountUp() {
         };
         requestAnimationFrame(tick);
     };
+
+    // The HTML carries the real values, for readers without JS and for link previews.
+    // With motion allowed, start each number from 0 and count up when it scrolls into view.
+    if (!reduceMotion) nums.forEach((n) => { n.textContent = '0'; });
 
     const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
