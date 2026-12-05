@@ -66,7 +66,7 @@
         <div class="hero-inner">
             <div class="hero-badge">
                 <span class="hero-badge-dot"></span>
-                v0.12 · EVM-compatible through Amsterdam
+                v0.13 · EVM-compatible through Amsterdam
             </div>
             <h1 class="hero-title">
                 The EVM execution client
@@ -98,19 +98,19 @@
     <section class="strip" aria-label="Project status">
         <div class="strip-inner">
             <div class="stat reveal">
-                <span class="stat-num" data-count="8">0</span>
+                <span class="stat-num" data-count="8">8</span>
                 <span class="stat-label">built-in networks</span>
             </div>
             <div class="stat reveal">
-                <span class="stat-num" data-count="7200" data-suffix="+">0</span>
+                <span class="stat-num" data-count="7200" data-suffix="+">7,200+</span>
                 <span class="stat-label">tests gate every merge</span>
             </div>
             <div class="stat reveal">
-                <span class="stat-num" data-count="26503">0</span>
+                <span class="stat-num" data-count="26503">26,503</span>
                 <span class="stat-label">EEST Amsterdam tests passing</span>
             </div>
             <div class="stat reveal">
-                <span class="stat-num" data-count="2">0</span>
+                <span class="stat-num" data-count="2">2</span>
                 <span class="stat-label">chain families, PoW + PoS</span>
             </div>
             <div class="stat reveal stat--text">
@@ -290,7 +290,7 @@
             <h2 class="section-title">What the client does today.</h2>
             <p class="section-desc">
                 Sync, EVM forks, Engine API, JSON-RPC, verification, and the operational tooling around them —
-                as shipped in the 0.12 release line.
+                as shipped in the 0.13 release line.
             </p>
 
             <div class="tabs reveal">
@@ -364,11 +364,11 @@
 
                 <div id="panel-hive" class="tabpanel" role="tabpanel" aria-labelledby="tab-hive" hidden>
                     <h3>What is gated, and what only reports</h3>
-                    <p>Fukuii publishes which checks can block a merge, generated from the CI gate matrix. Three are required today: the build with Tier-1 and Tier-2 tests, the Docker build, and the gate-integrity meta-check. Hive suites run and report but are <em>informational</em> — not a compliance claim until promoted.</p>
+                    <p>Fukuii publishes which checks can block a merge, generated from the CI gate matrix. Nine are required today: the build with Tier-1 and Tier-2 tests, the Docker build, the gate-integrity meta-check, five Hive suites, and the EEST Amsterdam replay. Everything else runs and reports but is <em>informational</em> — not a compliance claim until promoted.</p>
                     <ul class="bullets">
-                        <li><strong>EEST Amsterdam</strong> — 26,503 / 26,503 execution-specs blockchain tests replayed through block import, and every accepted block rebuilt by the payload builder</li>
-                        <li><strong>First required Hive slice</strong> — geth ↔ fukuii sync both ways, Engine API invalid-payload rejection, ETC-fork consume-rlp</li>
-                        <li><strong>Also running</strong> — smoke, rpc-compat, graphql, devp2p, consensus, consume-engine, and nightly ethereum/tests across both fork schedules</li>
+                        <li><strong>EEST Amsterdam</strong> — required: 26,503 / 26,503 execution-specs blockchain tests replayed through block import, and every accepted block rebuilt by the payload builder</li>
+                        <li><strong>Hive</strong> — required: geth and nethermind ↔ fukuii sync both ways, smoke from genesis and on a network, the Engine API suite with invalid-payload rejection, and consume-rlp across the fork schedule including the ETC forks</li>
+                        <li><strong>Also running</strong> — informational: consensus, consume-engine, rpc-compat, graphql, devp2p, the full sharded Hive pass, and nightly ethereum/tests across both fork schedules</li>
                     </ul>
                     <p class="callout">Live tiers, waivers and promotion dates: <a href="https://docs.fukuii.com/STATUS/" rel="noopener">Verification Status</a></p>
                 </div>
@@ -446,8 +446,8 @@
             <span class="section-label">Roadmap</span>
             <h2 class="section-title">Where it goes next.</h2>
             <p class="section-desc">
-                Drawn from the project's specs and backlog. Track it live on the
-                <a href="https://docs.fukuii.com/development/tracker/" rel="noopener">tracker</a>.
+                Drawn from the project's specs. Track each one's status in the
+                <a href="https://github.com/chippr-robotics/fukuii/blob/main/specs/README.md" rel="noopener">specs index</a>.
             </p>
 
             <div class="cards cards--3">
@@ -455,7 +455,6 @@
                     <h3 class="card-title">In progress</h3>
                     <ul class="bullets">
                         <li>One unified state layout for ETC and ETH: in-place reorgs, no post-SNAP state copy (spec 018)</li>
-                        <li>Hive suites promoted to required gates</li>
                         <li>Allocation-light fixed-width UInt256 EVM arithmetic (spec 021)</li>
                     </ul>
                 </article>
