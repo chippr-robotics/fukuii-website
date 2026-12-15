@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fukuii — The EVM execution client built for operators</title>
-    <meta name="description" content="Fukuii is an EVM execution layer client in Scala 3. Native PoW for Ethereum Classic and Mordor; Ethereum mainnet, Sepolia, Hoodi, Ephemery and Platåberget over the Engine API through Amsterdam.">
+    <meta name="description" content="Fukuii is an EVM execution layer client in Scala 3. Native PoW and in-node stratum for Ethereum Classic and Mordor; Ethereum mainnet, Sepolia, Hoodi, Ephemery, Platåberget and hegota-devnet-0 over the Engine API.">
     <meta name="theme-color" content="#1a1f16" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)">
 
     <meta property="og:title" content="Fukuii — The EVM execution client built for operators">
-    <meta property="og:description" content="ETC + Ethereum execution client in Scala 3. EVM-compatible through Amsterdam, live on Sepolia.">
+    <meta property="og:description" content="ETC + Ethereum execution client in Scala 3. Stratum in the node for ETC miners; EVM-compatible through Amsterdam.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="/fukuii-logo-cute.png">
 
@@ -66,7 +66,7 @@
         <div class="hero-inner">
             <div class="hero-badge">
                 <span class="hero-badge-dot"></span>
-                v0.13 · EVM-compatible through Amsterdam
+                v0.15 · Stratum in the node · EVM-compatible through Amsterdam
             </div>
             <h1 class="hero-title">
                 The EVM execution client
@@ -74,7 +74,8 @@
             </h1>
             <p class="hero-subtitle">
                 Fukuii is an execution layer client in Scala 3. It runs
-                <strong>Ethereum Classic and Mordor natively</strong> on proof of work, and follows
+                <strong>Ethereum Classic and Mordor natively</strong> on proof of work, with a stratum
+                server ASIC and GPU miners connect to directly, and follows
                 <strong>Ethereum mainnet, Sepolia, Hoodi, Ephemery and Platåberget</strong> under any
                 consensus client over the Engine API, EVM-compatible through Amsterdam.
             </p>
@@ -98,7 +99,7 @@
     <section class="strip" aria-label="Project status">
         <div class="strip-inner">
             <div class="stat reveal">
-                <span class="stat-num" data-count="8">8</span>
+                <span class="stat-num" data-count="9">9</span>
                 <span class="stat-label">built-in networks</span>
             </div>
             <div class="stat reveal">
@@ -151,8 +152,8 @@
                     <h3 class="card-title">A command center in the terminal</h3>
                     <p class="card-desc">
                         Start with <code>--tui</code> for views of the chain, peers, mempool, RPC, Engine API,
-                        mining, storage and the host, with health bars, threshold alerts and operator actions
-                        from the same screen.
+                        stratum mining, storage and the host, with health bars, threshold alerts and operator
+                        actions — ban a miner, drain a listener, repoint an ASIC — from the same screen.
                     </p>
                 </article>
 
@@ -163,8 +164,8 @@
                     <h3 class="card-title">Broad API surface</h3>
                     <p class="card-desc">
                         JSON-RPC over HTTP, WebSocket and IPC, with <code>eth_simulateV1</code>, trace, txpool,
-                        GraphQL and an MCP server for AI agents, plus <code>/health</code>,
-                        <code>/readiness</code> and <code>/buildinfo</code> for your orchestrator.
+                        <code>pool_*</code>, GraphQL and an MCP server for AI agents, plus an admin listener
+                        with <code>/health</code>, <code>/ready</code>, drain, stop and fence for your orchestrator.
                     </p>
                 </article>
             </div>
@@ -175,10 +176,11 @@
     <section id="networks" class="section section--muted">
         <div class="section-inner">
             <span class="section-label">Supported Networks</span>
-            <h2 class="section-title">One client, eight built-in networks.</h2>
+            <h2 class="section-title">One client, nine built-in networks.</h2>
             <p class="section-desc">
                 Each is one argument to the launcher — <code>fukuii etc</code>, <code>fukuii sepolia</code>,
-                <code>fukuii hoodi</code> — and custom genesis covers private and consortium chains.
+                <code>fukuii hoodi</code> — and every chain, built in or yours, loads through one chain
+                registry: <code>fukuii chains list</code> shows them, <code>fukuii chains validate</code> checks yours.
             </p>
 
             <div class="networks-grid">
@@ -189,8 +191,9 @@
                     </header>
                     <p class="net-status net-status--ok">Native PoW · <code>fukuii etc</code></p>
                     <ul class="net-meta">
-                        <li>Ethash consensus and a built-in miner</li>
+                        <li>Ethash, a built-in miner, and stratum for outside miners</li>
                         <li>SNAP sync, with checkpoint bootstrap</li>
+                        <li>Fork 1 EIP set defined; no activation block yet</li>
                     </ul>
                 </article>
 
@@ -203,6 +206,7 @@
                     <ul class="net-meta">
                         <li>ETC testnet</li>
                         <li>SNAP sync, with checkpoint bootstrap</li>
+                        <li>Stratum release gate: 9.5 h of ASIC mining</li>
                     </ul>
                 </article>
 
@@ -253,6 +257,20 @@
                     <ul class="net-meta">
                         <li>Ethereum staking testnet</li>
                         <li>PoS via Engine API</li>
+                        <li>Amsterdam scheduled 2026-12-15, 19:12 UTC</li>
+                    </ul>
+                </article>
+
+                <article class="net-card reveal">
+                    <header class="net-head">
+                        <span class="net-name">hegota-devnet-0</span>
+                        <span class="net-chain">chain 705632405</span>
+                    </header>
+                    <p class="net-status net-status--accent">Bogotá live · <code>fukuii hegota-devnet-0</code></p>
+                    <ul class="net-meta">
+                        <li>ethPandaOps devnet for the Hegotá upgrade</li>
+                        <li>EIP-8141 frame transactions, post-quantum (leanSPHINCS) signatures</li>
+                        <li>Short-lived; can be reset without notice</li>
                     </ul>
                 </article>
 
@@ -276,7 +294,7 @@
                     <p class="net-status">Gorgoroth · custom chains</p>
                     <ul class="net-meta">
                         <li>Gorgoroth: private PoW test network</li>
-                        <li>Custom genesis, chain id and fork schedule without source changes</li>
+                        <li>Custom genesis, chain id and fork schedule as data, checked at load</li>
                     </ul>
                 </article>
             </div>
@@ -290,13 +308,14 @@
             <h2 class="section-title">What the client does today.</h2>
             <p class="section-desc">
                 Sync, EVM forks, Engine API, JSON-RPC, verification, and the operational tooling around them —
-                as shipped in the 0.13 release line.
+                as shipped in the 0.15 release line.
             </p>
 
             <div class="tabs reveal">
                 <div class="tablist" role="tablist" aria-label="Fukuii capabilities">
                     <button id="tab-sync" class="tab" role="tab" aria-selected="true" aria-controls="panel-sync" tabindex="0">Sync</button>
                     <button id="tab-evm" class="tab" role="tab" aria-selected="false" aria-controls="panel-evm" tabindex="-1">Forks &amp; EVM</button>
+                    <button id="tab-mining" class="tab" role="tab" aria-selected="false" aria-controls="panel-mining" tabindex="-1">Mining</button>
                     <button id="tab-engine" class="tab" role="tab" aria-selected="false" aria-controls="panel-engine" tabindex="-1">Engine API</button>
                     <button id="tab-rpc" class="tab" role="tab" aria-selected="false" aria-controls="panel-rpc" tabindex="-1">JSON-RPC</button>
                     <button id="tab-hive" class="tab" role="tab" aria-selected="false" aria-controls="panel-hive" tabindex="-1">Verification</button>
@@ -312,13 +331,13 @@
                         <li><strong>Block import</strong> — the default on Sepolia, mainnet, Hoodi, Ephemery and Platåberget, driven by <code>engine_newPayload</code> and <code>forkchoiceUpdated</code></li>
                         <li><strong>Checkpoint bootstrap</strong> — ETC and Mordor nodes import a trusted pivot and start SNAP at once</li>
                         <li><strong>Portable chain files</strong> — <code>fukuii &lt;network&gt; export</code> / <code>import</code> in go-ethereum's format</li>
-                        <li><strong>Wire</strong> — eth/68 and eth/69 everywhere; eth/70 and eth/71 on the Ethereum networks</li>
+                        <li><strong>Wire</strong> — eth/68 and eth/69 everywhere; eth/70 and eth/71 on the Ethereum networks; eth/72 (EIP-8070) opt-in</li>
                     </ul>
                 </div>
 
                 <div id="panel-evm" class="tabpanel" role="tabpanel" aria-labelledby="tab-evm" hidden>
                     <h3>EVM-compatible through Amsterdam</h3>
-                    <p>Ethereum mainnet's schedule through Osaka and the BPO2 blob fork, and the Amsterdam execution rules of Glamsterdam, active on Sepolia and Platåberget.</p>
+                    <p>Ethereum mainnet's schedule through Osaka and the BPO2 blob fork, and the Amsterdam execution rules of Glamsterdam, active on Sepolia and Platåberget and scheduled on Hoodi.</p>
                     <ul class="bullets bullets--grid">
                         <li>EIP-7928 block-level access lists</li>
                         <li>EIP-7843 SLOTNUM</li>
@@ -331,6 +350,21 @@
                         <li>EIP-7840 / 7892 per-chain blob schedule</li>
                         <li>EIP-4844 blobs · EIP-7685 requests</li>
                     </ul>
+                    <p><strong>Ethereum Classic.</strong> ETC Fork 1 carries the ECIPs Fork 1 draft — EIP-1153, EIP-5656 <code>MCOPY</code>, EIP-6780, EIP-7702 and EIP-1559 with a zero base fee — with no activation block set on ETC or Mordor yet. EIP-3607 applies on every chain.</p>
+                    <p><strong>Bogotá</strong>, on hegota-devnet-0 only: EIP-8141 frame transactions with tracing, EIP-7851, EIP-8151 and EIP-8483.</p>
+                </div>
+
+                <div id="panel-mining" class="tabpanel" role="tabpanel" aria-labelledby="tab-mining" hidden>
+                    <h3>Stratum in the node</h3>
+                    <p>ASIC and GPU miners mine Ethereum Classic and Mordor against fukuii directly, with no pool software between them. Off by default; <code>fukuii.mining.stratum.enabled = true</code> turns it on, on <code>127.0.0.1:8008</code>.</p>
+                    <ul class="bullets">
+                        <li><strong>Two dialects, one port</strong> — EthProxy, which most ASIC firmware speaks, and EthereumStratum/1.0.0 (NiceHash's), picked by the first message</li>
+                        <li><strong>Solo mining</strong> — each session's login address is the coinbase of the blocks it finds; every share's hashimoto is recomputed before a block goes to import</li>
+                        <li><strong>Variable difficulty</strong> per session, TLS on any listener off loopback, and an always-on abuse policy that throttles, disconnects, then bans</li>
+                        <li><strong>The <code>pool_*</code> namespace</strong> and a durable, sequence-numbered event log a pool backend reads with a cursor; Prometheus <code>app_stratum_*</code> metrics</li>
+                        <li><strong>Managed miners</strong> — register cgminer-API ASICs to see hash rate, temperatures and pools in the TUI, and, with write enabled, point them here or restore them</li>
+                    </ul>
+                    <p class="callout">Release gate R1 passed on Mordor on 2026-12-12: a lab Etchash ASIC mined for 9.5 h, about 3,100 blocks, with no stall of 2 minutes or more. Not yet verified against a live NiceHash rental; the rewards service for pool payouts is a later release. <a href="https://docs.fukuii.com/runbooks/stratum/" rel="noopener">Stratum runbook</a></p>
                 </div>
 
                 <div id="panel-engine" class="tabpanel" role="tabpanel" aria-labelledby="tab-engine" hidden>
@@ -368,7 +402,7 @@
                     <ul class="bullets">
                         <li><strong>EEST Amsterdam</strong> — required: 26,503 / 26,503 execution-specs blockchain tests replayed through block import, and every accepted block rebuilt by the payload builder</li>
                         <li><strong>Hive</strong> — required: geth and nethermind ↔ fukuii sync both ways, smoke from genesis and on a network, the Engine API suite with invalid-payload rejection, and consume-rlp across the fork schedule including the ETC forks</li>
-                        <li><strong>Also running</strong> — informational: consensus, consume-engine, rpc-compat, graphql, devp2p, the full sharded Hive pass, and nightly ethereum/tests across both fork schedules</li>
+                        <li><strong>Also running</strong> — informational: consensus, consume-engine, rpc-compat, graphql, devp2p, the full sharded Hive pass, nightly ethereum/tests across both fork schedules, and the hegota-devnet-0 EEST and Hive fixtures</li>
                     </ul>
                     <p class="callout">Live tiers, waivers and promotion dates: <a href="https://docs.fukuii.com/STATUS/" rel="noopener">Verification Status</a></p>
                 </div>
@@ -377,6 +411,10 @@
                     <h3>Built for the people who run it</h3>
                     <ul class="bullets">
                         <li><code>--tui</code> command center with alerts and operator actions</li>
+                        <li>An admin listener on <code>localhost:8560</code>: <code>/health</code>, <code>/ready</code>, and drain, stop and fence for rolling restarts; SIGTERM drains first</li>
+                        <li>A chain registry that refuses a bad chain file, and a datadir that records its chain, fork schedule and role, so a mismatched start stops instead of corrupting</li>
+                        <li>Txpool flood control: peers that flood refused transactions are throttled, then disconnected</li>
+                        <li>The <a href="https://docs.fukuii.com/tools/configurator/" rel="noopener">Node Configurator</a>: every setting with its default, checked against the node's start-up refusals, exported as a <code>.conf</code></li>
                         <li>Pekko actor system with dedicated dispatchers for sync, the Engine API and healing, so RPC stays responsive</li>
                         <li>Prometheus metrics and Grafana dashboards in the <code>ops/</code> reference stacks</li>
                         <li>One bounded RocksDB memory budget, and a heap watchdog on SNAP work</li>
@@ -416,8 +454,9 @@
                     </div>
                     <h3 class="card-title">Locked down by default</h3>
                     <p class="card-desc">
-                        RPC and the Engine API bind to localhost. HTTP and WebSocket expose four namespaces until
-                        you opt in, WebSocket checks an Origin allowlist, and the Engine API accepts only HS256 JWTs.
+                        RPC, the Engine API, the admin listener and stratum bind to localhost. HTTP and WebSocket
+                        expose four namespaces until you opt in, a stratum listener off loopback needs TLS, and the
+                        Engine API accepts only HS256 JWTs.
                     </p>
                 </article>
 
@@ -455,15 +494,16 @@
                     <h3 class="card-title">In progress</h3>
                     <ul class="bullets">
                         <li>One unified state layout for ETC and ETH: in-place reorgs, no post-SNAP state copy (spec 018)</li>
-                        <li>Allocation-light fixed-width UInt256 EVM arithmetic (spec 021)</li>
+                        <li>Mining pool service: stratum shipped in 0.15; NiceHash verification and the separate rewards service next (spec 031)</li>
+                        <li>ETC Fork 1: EIP set defined, activation block to follow; Fork 2 brought in line with the ECIPs draft (specs 032, 034)</li>
+                        <li>hegota-devnet-0: frame transactions and post-quantum signatures on a live devnet (spec 033)</li>
                     </ul>
                 </article>
 
                 <article class="card glass reveal">
                     <h3 class="card-title">Planned</h3>
                     <ul class="bullets">
-                        <li>Fleet topology: process model, roles and the contract to Orbita sidechains (spec 023)</li>
-                        <li>Chain registry — a chain is data (spec 024)</li>
+                        <li>Fleet topology: roles and the admin lifecycle shipped in 0.15; the contract to Orbita sidechains next (spec 023)</li>
                         <li>Change-record export to Kafka (spec 025)</li>
                         <li><code>replica</code> and <code>archive</code> follower roles (spec 026)</li>
                     </ul>

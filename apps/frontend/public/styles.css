@@ -627,7 +627,7 @@ body::before {
 
 .networks-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
 }
 
@@ -1159,4 +1159,9 @@ a:focus-visible, button:focus-visible {
     outline: 2px solid var(--accent-2);
     outline-offset: 3px;
     border-radius: 4px;
+}
+
+/* Prose that follows a bullet list inside a tab panel */
+.tabpanel .bullets + p {
+    margin-top: 1.25rem;
 }
