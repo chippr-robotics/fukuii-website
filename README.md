@@ -119,6 +119,7 @@ The website includes the following sections:
 - **Home/Overview**: Introduction to fukuii and its capabilities
 - **Features**: Detailed information about key features
 - **Download**: The latest stable release per platform and a table of recent stable releases, pre-releases and nightly builds, read from the fukuii repository's GitHub releases in the visitor's browser (`apps/frontend/public/downloads.js`, `release-data.js`)
+- **Post-quantum** (`/post-quantum/`, `apps/frontend/post-quantum/index.html`): frame transactions (EIP-8141), leanSPHINCS and ML-DSA explained, with the status of each in the client. A second page: each page is an entry in `apps/frontend/vite.config.js`
 - **Documentation**: Getting started guides and usage examples
 - **History**: Project development timeline with video content
 - **Contributing**: Guidelines for community contributions

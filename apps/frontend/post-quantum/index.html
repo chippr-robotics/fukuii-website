@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-quantum accounts in Fukuii — frame transactions, leanSPHINCS and ML-DSA</title>
+    <meta name="description" content="Frame transactions (EIP-8141), leanSPHINCS and ML-DSA explained in plain words and then exactly, with how far each has got in the Fukuii client. Nothing here is active on a shipped chain yet.">
+    <meta name="theme-color" content="#1a1f16" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)">
+
+    <meta property="og:title" content="Post-quantum accounts in Fukuii — frame transactions, leanSPHINCS and ML-DSA">
+    <meta property="og:description" content="Frame transactions (EIP-8141), leanSPHINCS and ML-DSA explained in plain words and then exactly, with how far each has got in the Fukuii client. Nothing here is active on a shipped chain yet.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="/fukuii-logo-cute.png">
+
+    <link rel="icon" type="image/png" href="/fukuii-hex-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="nav" role="banner">
+        <div class="nav-inner">
+            <a href="/" class="logo" aria-label="Fukuii home">
+                <img src="/fukuii-logo-cute.png" alt="" class="logo-image" width="40" height="40">
+                <span class="logo-text">Fukuii</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/#what" class="nav-link">What</a>
+                <a href="/#networks" class="nav-link">Networks</a>
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/#operations" class="nav-link">Operations</a>
+                <a href="/#roadmap" class="nav-link">Roadmap</a>
+                <a href="/#download" class="nav-link">Download</a>
+                <a href="/post-quantum/" class="nav-link" aria-current="page">Post-quantum</a>
+                <a href="/#quickstart" class="nav-link">Quick Start</a>
+                <a href="https://docs.fukuii.com/" class="nav-link">Docs</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="https://github.com/chippr-robotics/fukuii" class="nav-cta" rel="noopener">
+                    <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <!-- Intro -->
+    <section class="section pq-intro">
+        <div class="section-inner">
+            <span class="section-label">Post-quantum · AI agents</span>
+            <h1 class="pq-title">Accounts that outlast the elliptic&nbsp;curve.</h1>
+            <p class="pq-lede">
+                Every Ethereum and Ethereum Classic account is guarded by one elliptic-curve key. A large quantum
+                computer could work that key out, and software agents need something better than one all-powerful
+                key anyway. This page explains the three pieces Fukuii is preparing for, <strong>frame
+                transactions</strong>, <strong>leanSPHINCS</strong> and <strong>ML-DSA</strong>, each in plain
+                words first and then exactly, and says how far each has got in the client.
+            </p>
+            <p class="callout pq-callout">
+                <strong>Nothing to switch on yet.</strong> No chain Fukuii ships activates any of this, and no fork
+                that would has a date. <a href="#status">Where Fukuii is today</a> has the detail.
+            </p>
+            <nav class="pq-toc" aria-label="On this page">
+                <a href="#why">Why now</a>
+                <a href="#frames">Frame transactions</a>
+                <a href="#leansphincs">leanSPHINCS</a>
+                <a href="#mldsa">ML-DSA</a>
+                <a href="#agents">Agents</a>
+                <a href="#status">Where Fukuii is</a>
+                <a href="#not-yet">Not yet</a>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Why now -->
+    <section id="why" class="section section--muted">
+        <div class="section-inner">
+            <span class="section-label">Why now</span>
+            <h2 class="section-title">Two pressures, one change.</h2>
+            <div class="cards cards--2">
+                <article class="card glass reveal">
+                    <h3 class="card-title">Quantum computers</h3>
+                    <p class="card-desc">
+                        An account's address comes from a secp256k1 public key, and a signature from the matching
+                        private key is the only thing that moves its funds. Shor's algorithm, run on a large enough
+                        quantum computer, recovers the private key from the public key.
+                    </p>
+                    <p class="card-desc">
+                        No such machine exists today and nobody can date one. Moving every account to a new kind of
+                        key takes years, so the work has to start before the deadline is known.
+                    </p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">Software that signs</h3>
+                    <p class="card-desc">
+                        More transactions are signed by programs: services, bots, AI agents acting for a person or
+                        a firm. A raw key is all or nothing. Whoever holds it can do everything, for as long as the
+                        account exists, and has to hold coin to pay the fee.
+                    </p>
+                    <p class="card-desc">
+                        A program should get less than that: a key that can be replaced, rules about what it may
+                        approve, and a sponsor who pays.
+                    </p>
+                </article>
+            </div>
+            <p class="pq-bridge reveal">
+                Both lead to the same change. The rule for who may act for an account stops being "whoever holds the
+                one key" and becomes something the account itself defines. Frame transactions make that change, and
+                post-quantum signatures are the first thing it is used for.
+            </p>
+        </div>
+    </section>
+
+    <!-- Frame transactions -->
+    <section id="frames" class="section">
+        <div class="section-inner">
+            <span class="section-label">Frame transactions · EIP-8141</span>
+            <h2 class="section-title">The account decides what counts as a signature.</h2>
+
+            <div class="pq-explain reveal">
+                <div class="pq-plain">
+                    <span class="pq-kicker">In plain words</span>
+                    <p>
+                        A transaction today is a signed cheque: one signature, made with one fixed kind of key, from
+                        the account that also pays the fee.
+                    </p>
+                    <p>
+                        A frame transaction is a folder of slips, called <em>frames</em>, handled in order. One slip
+                        carries a proof, such as "this key signed this". Another is the account's own code checking
+                        that proof and approving the fee. The rest do the work.
+                    </p>
+                    <p>
+                        Because the account's code decides which proof is enough, the account can change its key, or
+                        its whole signature scheme, and keep its address.
+                    </p>
+                </div>
+                <figure class="pq-figure" aria-labelledby="fig-frames-cap">
+                    <div class="pq-flow">
+                        <span class="pq-flow-label">Today</span>
+                        <div class="pq-flow-row">
+                            <div class="pq-box pq-box--dim"><b>One ECDSA signature</b><span>fixed by the protocol</span></div>
+                            <span class="pq-arrow" aria-hidden="true">→</span>
+                            <div class="pq-box pq-box--dim"><b>One call</b><span>sender pays the fee</span></div>
+                        </div>
+                        <span class="pq-flow-label">Frame transaction</span>
+                        <div class="pq-flow-row">
+                            <div class="pq-box"><b>Proof frame</b><span>"this key signed this"</span></div>
+                            <span class="pq-arrow" aria-hidden="true">→</span>
+                            <div class="pq-box pq-box--accent"><b>Verify frame</b><span>account code checks the proof, approves the fee</span></div>
+                            <span class="pq-arrow" aria-hidden="true">→</span>
+                            <div class="pq-box"><b>Sender frames</b><span>the actions, one or many</span></div>
+                        </div>
+                    </div>
+                    <figcaption id="fig-frames-cap">The simplest frame transaction: prove, approve, act. A node's pool can check the first two without running the third.</figcaption>
+                </figure>
+                <div class="pq-real">
+                    <span class="pq-kicker">What it is for real</span>
+                    <ul class="bullets">
+                        <li><strong>EIP-8141</strong>, a Draft: transaction type <code>0x06</code>, a list of up to 64 frames.</li>
+                        <li><strong>Four frame modes.</strong> <code>PROOF</code> proves a claim with a verifier. <code>VERIFY</code> is validation: the account's or a payer's code checks claims and approves. <code>SENDER</code> runs a call as the sender. <code>DEFAULT</code> runs a call from the protocol's entry point.</li>
+                        <li><strong>Six new opcodes.</strong> <code>APPROVE</code> accepts execution, payment or both. <code>HASCLAIM</code> asks whether a proof frame established a claim. <code>TXPARAM</code>, <code>FRAMEPARAM</code>, <code>FRAMEDATALOAD</code> and <code>FRAMEDATACOPY</code> let code read the transaction it is part of.</li>
+                        <li><strong>Two verifiers built into the protocol</strong> at the revision Fukuii pins: secp256k1 (3,000 gas) and leanSPHINCS (21,200 gas). Any contract can also serve as a verifier, so the list of schemes is not closed.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cards cards--4 pq-gains">
+                <article class="card glass reveal">
+                    <h3 class="card-title">Pick the signature</h3>
+                    <p class="card-desc">The account names the verifier it trusts. Moving from ECDSA to a post-quantum scheme is a change to the account, with the address kept.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">Someone else can pay</h3>
+                    <p class="card-desc">Approving execution and approving payment are separate. Another account can approve the fee, with no relayer wrapping the transaction.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">All or nothing</h3>
+                    <p class="card-desc">Frames can be flagged as one atomic batch: every step succeeds, or every step rolls back.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">Retire the old key</h3>
+                    <p class="card-desc">With EIP-7851 an account hands control to code and turns its ECDSA key off for good. EIP-8151 stops <code>ecRecover</code> vouching for a key that was turned off.</p>
+                </article>
+            </div>
+
+            <div class="pq-table-wrap reveal" role="region" aria-label="An ordinary transaction compared with a frame transaction" tabindex="0">
+                <table class="pq-table">
+                    <thead>
+                        <tr><th scope="col"></th><th scope="col">Ordinary transaction</th><th scope="col">Frame transaction</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Who may act</th><td>The holder of the one secp256k1 key</td><td>Whoever the account's code accepts</td></tr>
+                        <tr><th scope="row">Signature scheme</th><td>ECDSA only</td><td>secp256k1, leanSPHINCS, or a contract verifier</td></tr>
+                        <tr><th scope="row">Who pays the fee</th><td>The sender</td><td>The sender, or another account that approves payment</td></tr>
+                        <tr><th scope="row">Several actions</th><td>One call</td><td>Several frames; a batch can be atomic</td></tr>
+                        <tr><th scope="row">A new key</th><td>A new address, and everything moved to it</td><td>The same address</td></tr>
+                        <tr><th scope="row">Needs a fork</th><td>No</td><td>Yes: Bogotá on Ethereum, a Frames ECIP on Ethereum Classic</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="pq-note reveal">
+                An account that never adopts code is unchanged by all this. It still answers to its secp256k1 key and
+                is exactly as exposed as it is today, until its owner moves it.
+            </p>
+        </div>
+    </section>
+
+    <!-- leanSPHINCS -->
+    <section id="leansphincs" class="section section--muted">
+        <div class="section-inner">
+            <span class="section-label">leanSPHINCS</span>
+            <h2 class="section-title">A signature made of nothing but hashes.</h2>
+            <p class="section-desc">
+                leanSPHINCS is the post-quantum signature EIP-8141 verifies natively. It has one ingredient, a hash
+                function. That is why it is trusted, and why it is large. Six ideas build it.
+            </p>
+
+            <ol class="pq-steps">
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">01</span><h3>The seal press</h3></div>
+                    <p>
+                        Picture a press that stamps any document into a small wax seal. The same document always
+                        gives the same seal. Change one comma and the seal looks nothing like the old one. And
+                        nobody, with any machine, can look at a seal and work out the document.
+                    </p>
+                    <figure class="pq-figure pq-figure--row" aria-label="A document goes into the press and a short seal comes out. The way back is closed.">
+                        <div class="pq-box"><b>Document</b><span>any size</span></div>
+                        <span class="pq-arrow" aria-hidden="true">→</span>
+                        <div class="pq-box pq-box--accent"><b>Press</b><span>one way</span></div>
+                        <span class="pq-arrow" aria-hidden="true">→</span>
+                        <div class="pq-box"><b>Seal</b><span class="pq-mono">a3f9…c41e</span></div>
+                        <span class="pq-arrow pq-arrow--no" aria-hidden="true">↚</span>
+                    </figure>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> A hash function. leanSPHINCS uses Keccak-256, the hash Ethereum already uses everywhere, cut to 18 bytes at the revision Fukuii pins.</p>
+                </li>
+
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">02</span><h3>A seal of a seal</h3></div>
+                    <p>
+                        Press a secret. Press the result, and again, fifteen times in all, and publish only the last
+                        seal. To sign the digit 6, hand over the sixth seal in the chain. Anyone can press it nine
+                        more times and see that it lands on the one you published. Nobody can get from the sixth
+                        back to the fifth.
+                    </p>
+                    <p>
+                        A forger who holds the sixth seal can still press forward and claim a 7 or a 9. So the digits
+                        of every message must add up to a fixed total. Push one digit up and another has to come
+                        down, and down is the direction nobody can go.
+                    </p>
+                    <figure class="pq-figure" aria-labelledby="fig-chains-cap">
+                        <svg class="pq-chains" viewBox="0 0 520 176" role="img" aria-labelledby="fig-chains-cap">
+                            <g class="pq-chain-grid">
+                                <!-- eight of the 36 chains; each column is 15 steps tall, filled to its digit -->
+                                <g transform="translate(34,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="81" width="34" height="54" rx="4"/><text x="17" y="156" class="pq-chain-num">6</text></g>
+                                <g transform="translate(92,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="27" width="34" height="108" rx="4"/><text x="17" y="156" class="pq-chain-num">12</text></g>
+                                <g transform="translate(150,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="54" width="34" height="81" rx="4"/><text x="17" y="156" class="pq-chain-num">9</text></g>
+                                <g transform="translate(208,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill pq-chain-fill--forged" y="99" width="34" height="36" rx="4"/><rect class="pq-chain-ghost" y="63" width="34" height="36" rx="4"/><text x="17" y="156" class="pq-chain-num">4 → 8?</text></g>
+                                <g transform="translate(266,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="9" width="34" height="126" rx="4"/><text x="17" y="156" class="pq-chain-num">14</text></g>
+                                <g transform="translate(324,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="45" width="34" height="90" rx="4"/><text x="17" y="156" class="pq-chain-num">10</text></g>
+                                <g transform="translate(382,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="72" width="34" height="63" rx="4"/><text x="17" y="156" class="pq-chain-num">7</text></g>
+                                <g transform="translate(440,14)"><rect class="pq-chain-bg" width="34" height="135" rx="4"/><rect class="pq-chain-fill" y="36" width="34" height="99" rx="4"/><text x="17" y="156" class="pq-chain-num">11</text></g>
+                            </g>
+                        </svg>
+                        <figcaption id="fig-chains-cap">Eight of the chains. Each bar is how far up its chain the signature reveals. Raising the fourth from 4 to 8 breaks the total unless another bar is lowered, which needs a seal run backwards.</figcaption>
+                    </figure>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> A one-time signature, WOTS+C: 36 hash chains of 16 positions, with digits that must sum to exactly 340. The signer tries a 4-byte counter until the message's digits do. It is safe to use once; a second signature with the same one-time key gives a forger lower positions to start from.</p>
+                </li>
+
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">03</span><h3>A book of single-use seals</h3></div>
+                    <p>
+                        A key that signs once is not much use, so make a great many of them and bind them into a
+                        book. Press pairs of pages together, then pairs of those, until one seal is left: the number
+                        on the spine. That number is the public key.
+                    </p>
+                    <p>
+                        A signature shows one page, and the handful of neighbouring seals needed to press your way
+                        from that page up to the spine.
+                    </p>
+                    <figure class="pq-figure" aria-labelledby="fig-tree-cap">
+                        <svg class="pq-tree" viewBox="0 0 520 214" role="img" aria-labelledby="fig-tree-cap">
+                            <g class="pq-tree-edges">
+                                <path d="M260 24 L130 78 M260 24 L390 78 M130 78 L65 132 M130 78 L195 132 M390 78 L325 132 M390 78 L455 132"/>
+                                <path d="M65 132 L32 180 M65 132 L98 180 M195 132 L162 180 M195 132 L228 180 M325 132 L292 180 M325 132 L358 180 M455 132 L422 180 M455 132 L488 180"/>
+                            </g>
+                            <path class="pq-tree-path" d="M162 180 L195 132 L130 78 L260 24"/>
+                            <g class="pq-tree-nodes">
+                                <circle cx="32" cy="180" r="7"/><circle cx="98" cy="180" r="7"/><circle cx="292" cy="180" r="7"/><circle cx="358" cy="180" r="7"/><circle cx="422" cy="180" r="7"/><circle cx="488" cy="180" r="7"/>
+                                <circle cx="325" cy="132" r="8"/><circle cx="455" cy="132" r="8"/>
+                            </g>
+                            <g class="pq-tree-sibling">
+                                <circle cx="228" cy="180" r="7"/><circle cx="65" cy="132" r="8"/><circle cx="390" cy="78" r="9"/>
+                            </g>
+                            <g class="pq-tree-lit">
+                                <circle cx="162" cy="180" r="7"/><circle cx="195" cy="132" r="8"/><circle cx="130" cy="78" r="9"/><circle cx="260" cy="24" r="11"/>
+                            </g>
+                            <text x="282" y="20" class="pq-tree-label">public key</text>
+                            <text x="162" y="206" class="pq-tree-label pq-tree-label--mid">the page used</text>
+                        </svg>
+                        <figcaption id="fig-tree-cap">The gold path runs from the page used to the public key. The three outlined seals are the neighbours the signature has to include.</figcaption>
+                    </figure>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> Merkle trees, stacked three high (heights 5, 5 and 18): 2<sup>28</sup>, about 268 million, signing positions under one public key of 36 bytes.</p>
+                </li>
+
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">04</span><h3>The message picks the page</h3></div>
+                    <p>
+                        Who keeps track of which pages are used? Nobody. The message itself, run through the seal
+                        press, picks the page. Two devices sharing a key never have to agree on a counter.
+                    </p>
+                    <p>
+                        The price is that two messages will now and then land on the same page. So each page holds a
+                        key that tolerates a few uses and gets a little weaker with each one, where a strictly
+                        one-time key would break.
+                    </p>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> FORS, a few-time signature: 16 trees of height 10 at each position. This is what "stateless" means, and it is the reason a key has a signing budget (step 6).</p>
+                </li>
+
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">05</span><h3>Why a quantum computer does not help</h3></div>
+                    <p>
+                        Today's keys rest on a maths problem with hidden structure, and Shor's algorithm uses that
+                        structure to solve it. A seal press has no structure to use. Against it a quantum computer
+                        can only guess faster, and with seals this long, faster guessing is still far too slow.
+                    </p>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> The best known quantum attack on a hash function is Grover-style search, which square-roots the work instead of collapsing it. What is proved is narrower than that sentence: lean-sphincs carries a machine-checked Lean 4 proof of 143-bit security against forgery by a <em>classical</em> attacker, for one user, within the signing limit. It has no quantum-model proof, claims no quantum security level, and is under audit.</p>
+                </li>
+
+                <li class="pq-step reveal">
+                    <div class="pq-step-head"><span class="qs-num">06</span><h3>The catch: size, and a budget</h3></div>
+                    <p>
+                        A signature has to carry all of it: the opened page, and for each of the three layers a
+                        one-time signature and its neighbours. It is about 87 times the size of today's, and every
+                        one of those bytes is paid for.
+                    </p>
+                    <div class="pq-bars" role="img" aria-label="Signature sizes: ECDSA 65 bytes, ML-DSA-44 2,420 bytes, ML-DSA-87 4,627 bytes, leanSPHINCS 5,646 bytes.">
+                        <div class="pq-bar-row"><span class="pq-bar-name">ECDSA</span><span class="pq-bar-track"><span class="pq-bar" style="--w: 1.15%"></span></span><span class="pq-bar-val">65 B</span></div>
+                        <div class="pq-bar-row"><span class="pq-bar-name">ML-DSA-44</span><span class="pq-bar-track"><span class="pq-bar" style="--w: 42.9%"></span></span><span class="pq-bar-val">2,420 B</span></div>
+                        <div class="pq-bar-row"><span class="pq-bar-name">ML-DSA-87</span><span class="pq-bar-track"><span class="pq-bar" style="--w: 82%"></span></span><span class="pq-bar-val">4,627 B</span></div>
+                        <div class="pq-bar-row"><span class="pq-bar-name">leanSPHINCS</span><span class="pq-bar-track"><span class="pq-bar pq-bar--accent" style="--w: 100%"></span></span><span class="pq-bar-val">5,646 B</span></div>
+                    </div>
+                    <p>
+                        And a key wears out. Every signature uses up a little of the room described in step 4, so a
+                        key is good for a set number of signatures, and no more.
+                    </p>
+                    <p class="pq-real-line"><span class="pq-kicker">For real</span> 5,646 bytes against 65. Checking one takes at most 812 Keccak-256 calls, priced at 21,200 gas as a built-in verifier. The pinned scheme allows 340,000 signing requests for a standard key and 32,610,000 for an automated one. Neither the verifier nor the protocol counts them: the signer has to, and has to rotate the key before the limit.</p>
+                </li>
+            </ol>
+
+            <div class="pq-aside reveal">
+                <h3 class="dl-subtitle">What "lean" means</h3>
+                <p>
+                    leanSPHINCS has the structure of SLH-DSA, the hash-based signature NIST standardised as FIPS 205
+                    (SPHINCS+), with different parameters. SLH-DSA is sized for 2<sup>64</sup> signatures per key. A
+                    far smaller budget buys a smaller signature that is cheaper to check. It is not a FIPS 205
+                    parameter set, so it is not itself a NIST standard.
+                </p>
+                <h3 class="dl-subtitle">The numbers move</h3>
+                <p>
+                    The scheme is still being changed upstream, and every client pins one revision of it. These are
+                    three you may meet.
+                </p>
+                <div class="pq-table-wrap" role="region" aria-label="leanSPHINCS revisions" tabindex="0">
+                    <table class="pq-table pq-table--compact">
+                        <thead>
+                            <tr><th scope="col">Revision</th><th scope="col">Where</th><th scope="col">Hash</th><th scope="col">Public key</th><th scope="col">Signature</th><th scope="col">Built-in verifier</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row"><code>e03316d</code></th><td>Fukuii releases and <code>staging</code></td><td>18 bytes</td><td>36 bytes</td><td>5,646 bytes</td><td>21,200 gas</td></tr>
+                            <tr><th scope="row"><code>27c690a</code></th><td>The current EIP-8141 text; Fukuii's <code>hegota-devnet-1</code> branch</td><td>20 bytes</td><td>40 bytes</td><td>6,772 bytes</td><td>23,500 gas</td></tr>
+                            <tr><th scope="row">EthLib <code>dce7a2d</code></th><td>The skinnyCAT demo on Ethereum Classic</td><td>16 bytes</td><td>32 bytes</td><td>7,740 bytes</td><td>None: a contract checks it</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ML-DSA -->
+    <section id="mldsa" class="section">
+        <div class="section-inner">
+            <span class="section-label">ML-DSA · FIPS 204</span>
+            <h2 class="section-title">The other road: lattices.</h2>
+
+            <div class="pq-explain reveal">
+                <div class="pq-plain">
+                    <span class="pq-kicker">In plain words</span>
+                    <p>
+                        ML-DSA does not use a seal press. It uses a puzzle about a grid of points in a space with
+                        very many dimensions.
+                    </p>
+                    <p>
+                        The public key is a scrambled description of the grid. The private key is a set of short
+                        steps through it. Finding short steps from the scrambled description alone is believed to be
+                        hard for a quantum computer as well as an ordinary one.
+                    </p>
+                    <p>
+                        A signature shows that the signer knows short steps, without giving them away.
+                    </p>
+                </div>
+                <div class="pq-real pq-real--wide">
+                    <span class="pq-kicker">What it is for real</span>
+                    <ul class="bullets">
+                        <li><strong>FIPS 204</strong>, published by NIST in August 2024; before that, CRYSTALS-Dilithium. Its security rests on two lattice problems, Module-LWE and Module-SIS.</li>
+                        <li><strong>Three parameter sets</strong>, at NIST security categories 2, 3 and 5.</li>
+                        <li><strong>No signing budget.</strong> A key can sign as often as it likes and keeps no state.</li>
+                    </ul>
+                    <div class="pq-table-wrap" role="region" aria-label="ML-DSA parameter sets" tabindex="0">
+                        <table class="pq-table pq-table--compact">
+                            <thead>
+                                <tr><th scope="col">Parameter set</th><th scope="col">Category</th><th scope="col">Public key</th><th scope="col">Signature</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">ML-DSA-44</th><td>2</td><td>1,312 bytes</td><td>2,420 bytes</td></tr>
+                                <tr><th scope="row">ML-DSA-65</th><td>3</td><td>1,952 bytes</td><td>3,309 bytes</td></tr>
+                                <tr><th scope="row">ML-DSA-87</th><td>5</td><td>2,592 bytes</td><td>4,627 bytes</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="dl-subtitle pq-subhead reveal">Two families, two kinds of trust</h3>
+            <div class="pq-table-wrap reveal" role="region" aria-label="ECDSA, leanSPHINCS and ML-DSA compared" tabindex="0">
+                <table class="pq-table">
+                    <thead>
+                        <tr><th scope="col"></th><th scope="col">ECDSA (secp256k1)</th><th scope="col">leanSPHINCS</th><th scope="col">ML-DSA</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Rests on</th><td>Elliptic-curve discrete logarithm</td><td>A hash function, and nothing else</td><td>Lattice problems</td></tr>
+                        <tr><th scope="row">Large quantum computer</th><td>Broken by Shor's algorithm</td><td>No known break</td><td>No known break</td></tr>
+                        <tr><th scope="row">Public key</th><td>20-byte address on chain</td><td>36 bytes</td><td>1,312 to 2,592 bytes</td></tr>
+                        <tr><th scope="row">Signature</th><td>65 bytes</td><td>5,646 bytes</td><td>2,420 to 4,627 bytes</td></tr>
+                        <tr><th scope="row">Signatures per key</th><td>No limit</td><td>340,000 or 32,610,000</td><td>No limit</td></tr>
+                        <tr><th scope="row">Standard</th><td>SEC 2; in every chain today</td><td>None yet; under audit</td><td>NIST FIPS 204</td></tr>
+                        <tr><th scope="row">In frame transactions</th><td>Built-in verifier</td><td>Built-in verifier</td><td>Through account code, if a precompile is adopted</td></tr>
+                        <tr><th scope="row">In Fukuii</th><td>Everywhere</td><td>Verification, dormant</td><td>Not built</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="pq-note reveal">leanSPHINCS figures are for the revision Fukuii pins, <code>e03316d</code>.</p>
+
+            <div class="cards cards--2 pq-gains">
+                <article class="card glass reveal">
+                    <h3 class="card-title">Why a chain wants both</h3>
+                    <p class="card-desc">
+                        Hash-based signatures make the most conservative bet: if the hash is sound, so is the
+                        signature. Lattice signatures are smaller and have no budget to count, and rest on a newer
+                        assumption.
+                    </p>
+                    <p class="card-desc">
+                        ML-DSA is also the NIST standard, so it is what hardware security modules, TLS stacks and
+                        regulated institutions are adopting. An account that has to be signed for by that kind of
+                        equipment needs ML-DSA checked on chain.
+                    </p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">Where it stands</h3>
+                    <p class="card-desc">
+                        ML-DSA is not one of EIP-8141's built-in verifiers. Two Draft EIPs propose precompiles that
+                        check it: EIP-8051 (ML-DSA-65 and ML-DSA-87) and EIP-8355 (all three sets). On Ethereum
+                        Classic a precompile has been raised in ECIP discussion.
+                    </p>
+                    <p class="card-desc">
+                        <strong>Fukuii has no ML-DSA code today.</strong> The proposals are tracked, and the
+                        cryptography library Fukuii already depends on includes ML-DSA, but nothing in the client
+                        verifies an ML-DSA signature yet.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents -->
+    <section id="agents" class="section section--muted">
+        <div class="section-inner">
+            <span class="section-label">AI agents</span>
+            <h2 class="section-title">An account shaped for software.</h2>
+            <p class="section-desc">
+                Fukuii already treats software as an operator: it has an MCP server through which an AI agent can
+                query and manage a node. Frame transactions do the same for the account an agent acts through. These are
+                properties of the design. Fukuii ships no agent wallet.
+            </p>
+            <div class="cards cards--4">
+                <article class="card glass reveal">
+                    <h3 class="card-title">Authority that fits the job</h3>
+                    <p class="card-desc">What a key may approve is decided by the account's code. An agent's key can be accepted for less than the owner's key is.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">A sponsor pays</h3>
+                    <p class="card-desc">Another account can approve the fee, so an agent can transact without being handed a balance to spend on gas.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">A key that can be replaced</h3>
+                    <p class="card-desc">The account keeps its address when its key changes. A key held by a program can be rotated on a schedule or revoked after an incident.</p>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">A budget sized for machines</h3>
+                    <p class="card-desc">leanSPHINCS has an automated-key profile with a limit of 32,610,000 signing requests, against 340,000 for a standard key. The agent still has to count.</p>
+                </article>
+            </div>
+            <p class="pq-note reveal">
+                The node is not in the signing path. Fukuii verifies these signatures and never creates, stores or
+                signs with a post-quantum key.
+            </p>
+        </div>
+    </section>
+
+    <!-- Status -->
+    <section id="status" class="section">
+        <div class="section-inner">
+            <span class="section-label">Status</span>
+            <h2 class="section-title">Where Fukuii is today.</h2>
+            <p class="section-desc">
+                As of December 2026, Fukuii 0.16. <em>Dormant</em> means the code is in the client and tested, and no
+                chain Fukuii ships switches it on.
+            </p>
+            <div class="pq-table-wrap reveal" role="region" aria-label="Status of each piece in Fukuii" tabindex="0">
+                <table class="pq-table pq-status">
+                    <thead>
+                        <tr><th scope="col">Piece</th><th scope="col">Status</th><th scope="col">Detail</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Frame transactions on Ethereum (EIP-8141)</th>
+                            <td><span class="pq-tag pq-tag--built">Built, dormant</span></td>
+                            <td>Type <code>0x06</code>, the four modes, the six opcodes, both built-in verifiers, the transaction pool, RPC and traces. Passes 3,963 of 3,963 Hegotá devnet fixtures in a local run (2026-12-12). Gated on <code>bogota-timestamp</code>, which no shipped chain sets.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">leanSPHINCS verification</th>
+                            <td><span class="pq-tag pq-tag--built">Built, dormant</span></td>
+                            <td>A Scala port of the Lean specification at <code>e03316d</code>, checked against 264 known-answer and negative test cases. Verification only.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retiring an ECDSA key (EIP-7851, EIP-8151)</th>
+                            <td><span class="pq-tag pq-tag--built">Built, dormant</span></td>
+                            <td>An account hands control to code and turns its original key off; <code>ecRecover</code> stops vouching for it.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Hegotá devnets</th>
+                            <td><span class="pq-tag pq-tag--devnet">Devnet branch</span></td>
+                            <td>A Fukuii node executed hegota-devnet-0 from genesis, across the Bogotá fork, to the head in December 2026. Since 0.16.0 a devnet build lives on its own branch and image, outside releases.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Frame transactions on Ethereum Classic</th>
+                            <td><span class="pq-tag pq-tag--draft">Draft</span></td>
+                            <td>A draft ECIP (ECIPs PR #592) proposes them with an ETC profile: no blobs, a base fee of zero, and ECDSA retirement only by each account's own choice. Fukuii refuses type <code>0x06</code> on ETC and Mordor today. Not scheduled.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">ML-DSA verification</th>
+                            <td><span class="pq-tag pq-tag--none">Not built</span></td>
+                            <td>No code. The Draft precompile EIPs are tracked.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Falcon and SLH-DSA</th>
+                            <td><span class="pq-tag pq-tag--none">Not built</span></td>
+                            <td>No code.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Post-quantum keys in Fukuii's key tools</th>
+                            <td><span class="pq-tag pq-tag--none">Not built</span></td>
+                            <td>The CLI and keystore create and hold secp256k1 keys only.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Node-to-node connections and node identity</th>
+                            <td><span class="pq-tag pq-tag--none">Unchanged</span></td>
+                            <td>RLPx and discovery still use secp256k1.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Not yet -->
+    <section id="not-yet" class="section section--muted">
+        <div class="section-inner">
+            <span class="section-label">Not yet</span>
+            <h2 class="section-title">What this page does not claim.</h2>
+            <div class="cards cards--2">
+                <article class="card glass reveal">
+                    <ul class="bullets pq-list">
+                        <li>None of this is active on Ethereum mainnet, Sepolia, Hoodi, Ethereum Classic, Mordor or any other chain Fukuii ships.</li>
+                        <li>An ordinary account gains nothing today. Its secp256k1 key is as exposed as it was.</li>
+                        <li>Fukuii cannot create, store or sign with a post-quantum key.</li>
+                        <li>ML-DSA, Falcon and SLH-DSA are not implemented.</li>
+                        <li>Every proposal named here is a Draft. Parameters, sizes and gas prices have changed between devnets and will again.</li>
+                    </ul>
+                </article>
+                <article class="card glass reveal">
+                    <ul class="bullets pq-list">
+                        <li>leanSPHINCS is under audit upstream, and Fukuii's port of its verifier has had no external audit.</li>
+                        <li>Peer connections and node identity still use secp256k1. The pairing curves and KZG commitments Ethereum uses are quantum-breakable too.</li>
+                        <li>Consensus-layer signatures are outside an execution client's scope.</li>
+                        <li>The pool does not yet take blob-carrying frame transactions from peers, and the canonical paymaster is not built.</li>
+                        <li>On Ethereum Classic, nothing is built beyond refusing the transaction type, and there is no cross-check against core-geth yet.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="section">
+        <div class="section-inner">
+            <span class="section-label">Read further</span>
+            <h2 class="section-title">Sources.</h2>
+            <div class="cards cards--3">
+                <article class="card glass reveal">
+                    <h3 class="card-title">Specifications</h3>
+                    <ul class="bullets pq-links">
+                        <li><a href="https://eips.ethereum.org/EIPS/eip-8141" rel="noopener">EIP-8141, Frame Transaction</a></li>
+                        <li><a href="https://github.com/ethereum/lean-sphincs" rel="noopener">ethereum/lean-sphincs</a>, the scheme and its Lean proof</li>
+                        <li><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">NIST FIPS 204, ML-DSA</a></li>
+                        <li><a href="https://eips.ethereum.org/EIPS/eip-7851" rel="noopener">EIP-7851</a> and <a href="https://eips.ethereum.org/EIPS/eip-8151" rel="noopener">EIP-8151</a>, retiring ECDSA</li>
+                        <li><a href="https://eips.ethereum.org/EIPS/eip-8051" rel="noopener">EIP-8051</a> and <a href="https://eips.ethereum.org/EIPS/eip-8355" rel="noopener">EIP-8355</a>, ML-DSA precompiles</li>
+                    </ul>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">In Fukuii</h3>
+                    <ul class="bullets pq-links">
+                        <li><a href="https://github.com/chippr-robotics/fukuii/blob/staging/docs/specifications/FRAME-TRANSACTIONS.md" rel="noopener">Frame transactions conformance matrix</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/blob/staging/docs/development/cbom.md" rel="noopener">Cryptography bill of materials</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/blob/staging/specs/032-etc-fork-activation-bastion-zero-frames/spec.md" rel="noopener">Spec 032</a>, the Ethereum Classic path</li>
+                        <li><a href="https://docs.fukuii.com/blog/" rel="noopener">The blog</a>: testing hegota-devnet-0, and meeting watchword</li>
+                    </ul>
+                </article>
+                <article class="card glass reveal">
+                    <h3 class="card-title">See it run</h3>
+                    <ul class="bullets pq-links">
+                        <li><a href="https://skinnycat.classix.dev/" rel="noopener">skinnyCAT</a> by Classix: an educational demo that makes a leanSPHINCS payment on Ethereum Classic through a contract, with animated explanations of the scheme.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/" class="logo" aria-label="Fukuii home">
+                        <img src="/fukuii-logo-cute.png" alt="" class="logo-image" width="40" height="40">
+                        <span class="logo-text">Fukuii</span>
+                    </a>
+                    <p>EVM execution layer client for Ethereum Classic and Ethereum, in Scala 3.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Project</h4>
+                    <ul>
+                        <li><a href="/#what">What is Fukuii?</a></li>
+                        <li><a href="/#networks">Networks</a></li>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#operations">Operations</a></li>
+                        <li><a href="/#roadmap">Roadmap</a></li>
+                        <li><a href="/#download">Download</a></li>
+                        <li><a href="/post-quantum/">Post-quantum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Docs</h4>
+                    <ul>
+                        <li><a href="https://docs.fukuii.com/" rel="noopener">Documentation</a></li>
+                        <li><a href="https://docs.fukuii.com/getting-started/" rel="noopener">Getting started</a></li>
+                        <li><a href="https://docs.fukuii.com/for-developers/" rel="noopener">Developers</a></li>
+                        <li><a href="https://docs.fukuii.com/for-operators/" rel="noopener">Operators</a></li>
+                        <li><a href="https://docs.fukuii.com/STATUS/" rel="noopener">Verification status</a></li>
+                        <li><a href="https://docs.fukuii.com/blog/" rel="noopener">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://github.com/chippr-robotics/fukuii" rel="noopener">GitHub</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/issues" rel="noopener">Issues</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/discussions" rel="noopener">Discussions</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">Releases</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    © 2026 <a href="https://chipprbots.com" rel="noopener">Chippr Robotics LLC</a>.
+                    Apache 2.0 · Forked from Mantis (IOHK) · package <code>com.chipprbots</code>
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/chippr-robotics/fukuii" aria-label="GitHub repository" rel="noopener">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js" type="module"></script>
+</body>
+</html>

@@ -278,7 +278,15 @@ body::before {
 .nav-cta:hover { transform: translateY(-1px); background: var(--accent-2); color: var(--fk-ink); }
 .nav-cta .btn-icon { width: 14px; height: 14px; }
 
-@media (max-width: 860px) {
+/* Nine links: a name never breaks over two lines, and between the widths where they all fit at full size
+   and where they are hidden, they sit closer together. */
+.nav-link { white-space: nowrap; }
+@media (max-width: 1120px) {
+    .nav-inner { gap: 1.25rem; }
+    .nav-links { gap: 0.9rem; }
+    .nav-link { font-size: 0.84rem; }
+}
+@media (max-width: 940px) {
     .nav-links { display: none; }
 }
 
@@ -1182,7 +1190,10 @@ a:focus-visible, button:focus-visible {
 .section-desc a,
 .dl-also a,
 .dl-verify a,
-.dl-empty a {
+.dl-empty a,
+.net-meta a,
+.bullets a,
+.pq-callout a {
     color: var(--accent-2);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1381,3 +1392,300 @@ a:focus-visible, button:focus-visible {
     .dl-latest { padding: 1.5rem; }
     .dl-table th, .dl-table td { padding: 0.7rem 0.9rem; }
 }
+
+/* ====================================================================
+   Post-quantum explainer (/post-quantum/)
+   ==================================================================== */
+
+.nav-link[aria-current="page"] { color: var(--text); }
+.cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+    .cards--2 { grid-template-columns: minmax(0, 1fr); }
+}
+.card-desc + .card-desc { margin-top: 0.75rem; }
+
+.pq-intro { padding-top: 10rem; padding-bottom: 5rem; }
+.pq-title {
+    font-size: clamp(2.2rem, 5vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    margin-bottom: 1.5rem;
+}
+.pq-lede {
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--text-muted);
+    max-width: 68ch;
+}
+.pq-lede strong { color: var(--text); font-weight: 600; }
+.pq-callout { max-width: 68ch; margin-top: 1.75rem; }
+.pq-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+.pq-toc a {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color 0.2s, border-color 0.2s;
+}
+.pq-toc a:hover { color: var(--text); border-color: var(--accent-2); }
+
+/* The fixed header would otherwise cover a heading reached through an in-page link. */
+.section[id] { scroll-margin-top: 3.5rem; }
+
+.pq-bridge {
+    margin-top: 2.5rem;
+    font-size: 1.1rem;
+    max-width: 68ch;
+    color: var(--text);
+}
+
+.pq-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+}
+
+/* Plain words on the left, the figure on the right, the exact version underneath. */
+.pq-explain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    margin: 2.5rem 0 3rem;
+}
+.pq-plain p { margin-top: 0.9rem; font-size: 1.05rem; max-width: 56ch; }
+.pq-plain p:first-of-type { margin-top: 0.75rem; }
+.pq-real {
+    grid-column: 1 / -1;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent-2);
+    border-radius: 0 var(--rad-md) var(--rad-md) 0;
+    background: var(--bg-card);
+}
+.pq-real .bullets { margin-top: 0.9rem; gap: 0.7rem; }
+.pq-real--wide { grid-column: auto; }
+.pq-real .pq-table-wrap { margin-top: 1.25rem; }
+.pq-real code,
+.pq-step code,
+.pq-table code,
+.pq-note code,
+.pq-aside code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.08em 0.35em;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--text);
+}
+.pq-real strong, .pq-step strong { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) {
+    .pq-explain { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
+
+.pq-figure {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--rad-md);
+    background: var(--bg-card-strong);
+}
+.pq-figure figcaption {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-subtle);
+}
+.pq-flow { display: flex; flex-direction: column; gap: 0.6rem; }
+.pq-flow-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+.pq-flow-label:not(:first-child) { margin-top: 0.9rem; }
+.pq-flow-row,
+.pq-figure--row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.pq-figure--row { align-items: center; margin: 1.25rem 0; }
+.pq-box {
+    flex: 1 1 8.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--rad-sm);
+    background: var(--bg-card);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+.pq-box b { color: var(--text); font-size: 0.9rem; font-weight: 600; }
+.pq-box--accent { border-color: var(--accent-2); background: var(--gold-soft); }
+.pq-box--dim { border-style: dashed; }
+.pq-figure--row .pq-box { flex: 0 1 9rem; }
+.pq-arrow {
+    align-self: center;
+    font-family: var(--font-mono);
+    color: var(--accent-2);
+}
+.pq-arrow--no { color: var(--text-subtle); text-decoration: line-through; }
+@media (max-width: 600px) {
+    /* Stacked boxes: the arrows point down the stack. */
+    .pq-flow-row, .pq-figure--row { flex-direction: column; align-items: stretch; }
+    .pq-flow-row .pq-box, .pq-figure--row .pq-box { flex: 0 0 auto; }
+    .pq-arrow { transform: rotate(90deg); }
+}
+.pq-mono { font-family: var(--font-mono); }
+
+.pq-gains { margin-top: 0; margin-bottom: 2.5rem; }
+.pq-note + .pq-gains { margin-top: 2.5rem; }
+.pq-gains .card { padding: 1.5rem; }
+.pq-gains .card-title { font-size: 1.05rem; }
+
+/* Tables that wrap, unlike the download table. */
+.pq-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--rad-md);
+    background: var(--bg-card);
+}
+.pq-table-wrap:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.pq-table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.pq-table th,
+.pq-table td {
+    padding: 0.8rem 1.1rem;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--border);
+}
+.pq-table thead th {
+    border-top: none;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+.pq-table tbody th { font-weight: 600; color: var(--text); min-width: 9rem; }
+.pq-table td { color: var(--text-muted); }
+.pq-table--compact { min-width: 26rem; font-size: 0.86rem; }
+.pq-table--compact th, .pq-table--compact td { padding: 0.6rem 0.9rem; }
+.pq-status td:nth-child(2) { white-space: nowrap; }
+
+.pq-note {
+    margin-top: 1.25rem;
+    font-size: 0.92rem;
+    color: var(--text-subtle);
+    max-width: 75ch;
+}
+.pq-subhead { margin: 3rem 0 1.25rem; }
+
+/* leanSPHINCS, step by step */
+/* Two columns read downwards (01 to 03, then 04 to 06), so a short step leaves no hole beside a long one. */
+.pq-steps {
+    list-style: none;
+    columns: 2;
+    column-gap: 1.5rem;
+}
+@media (max-width: 960px) {
+    .pq-steps { columns: 1; }
+}
+.pq-step {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--rad-md);
+    background: var(--bg-card);
+}
+.pq-step-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+.pq-step-head h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+.pq-step > p { color: var(--text-muted); }
+.pq-step > p + p { margin-top: 0.8rem; }
+.pq-step .pq-figure { margin: 1.25rem 0; }
+.pq-step .pq-figure--row { padding: 1rem; }
+.pq-real-line {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+.pq-step > p + .pq-real-line,
+.pq-step > .pq-figure + .pq-real-line,
+.pq-step > .pq-bars + .pq-real-line { margin-top: 1.25rem; }
+.pq-real-line .pq-kicker { margin-right: 0.5rem; }
+
+.pq-chains, .pq-tree { width: 100%; height: auto; display: block; }
+.pq-chain-bg { fill: var(--bg-card); stroke: var(--border-strong); }
+.pq-chain-fill { fill: var(--accent); opacity: 0.85; }
+.pq-chain-fill--forged { fill: var(--accent-2); }
+.pq-chain-ghost { fill: none; stroke: var(--accent-2); stroke-dasharray: 4 3; stroke-width: 1.5; }
+.pq-chain-num, .pq-tree-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-muted);
+    text-anchor: middle;
+}
+.pq-tree-edges path { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+.pq-tree-path { stroke: var(--accent-2); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pq-tree-nodes circle { fill: var(--bg-elev); stroke: var(--border-strong); stroke-width: 1.5; }
+.pq-tree-sibling circle { fill: var(--bg-elev); stroke: var(--accent); stroke-width: 2.5; }
+.pq-tree-lit circle { fill: var(--accent-2); }
+.pq-tree-label { text-anchor: start; }
+.pq-tree-label--mid { text-anchor: middle; }
+
+.pq-bars { display: grid; gap: 0.55rem; margin: 1.25rem 0; }
+.pq-bar-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 4.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+.pq-bar-name { font-family: var(--font-mono); }
+.pq-bar-track { height: 0.7rem; border-radius: 999px; background: var(--bg-card-strong); border: 1px solid var(--border); overflow: hidden; }
+.pq-bar { display: block; height: 100%; width: var(--w); min-width: 3px; border-radius: 999px; background: var(--accent); }
+.pq-bar--accent { background: var(--accent-2); }
+.pq-bar-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.pq-aside { margin-top: 3rem; max-width: 62rem; }
+.pq-aside p { color: var(--text-muted); margin: 0.6rem 0 1.25rem; max-width: 75ch; }
+.pq-aside h3:not(:first-child) { margin-top: 2rem; }
+
+.pq-tag {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.pq-tag--built { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.pq-tag--devnet, .pq-tag--draft { border-color: var(--accent-2); color: var(--text); background: var(--gold-soft); }
+
+.pq-list { gap: 0.8rem; }
