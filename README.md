@@ -10,19 +10,18 @@ fukuii is an EVM execution layer client in Scala 3, an independent continuation 
 
 This is a monorepo containing:
 
-- **`apps/frontend/`** - React 19 + Vite frontend application
+- **`apps/frontend/`** - The website: static HTML pages built with Vite
 - **`terraform/`** - Infrastructure as Code for GCP deployment
 - **`.github/workflows/`** - CI/CD pipeline configuration
-- **Root files** - Static website (legacy GitHub Pages)
+- **Root files** - `Dockerfile` and `nginx.conf` for the site's container image
 
 ## Tech Stack
 
 ### Frontend Application
-- **React 19**: Latest React with modern hooks
-- **Vite 7 (Rolldown)**: Lightning-fast build tool
-- **Tailwind CSS 3**: Utility-first styling
-- **Vitest 4**: Fast unit testing
-- **Testing Library**: Component testing
+- **Static HTML, CSS and plain JavaScript**: no framework
+- **Vite 7 (Rolldown)**: Dev server and production build
+- **Node's test runner**: Unit tests (`node --test`)
+- **ESLint 9**: Linting
 
 ### Infrastructure
 - **Docker**: Multi-stage containerization
@@ -121,8 +120,6 @@ The website includes the following sections:
 - **Download**: The latest stable release per platform and a table of recent stable releases, pre-releases and nightly builds, read from the fukuii repository's GitHub releases in the visitor's browser (`apps/frontend/public/downloads.js`, `release-data.js`)
 - **Post-quantum** (`/post-quantum/`, `apps/frontend/post-quantum/index.html`): frame transactions (EIP-8141), leanSPHINCS and ML-DSA explained, with the status of each in the client. A second page: each page is an entry in `apps/frontend/vite.config.js`
 - **Documentation**: Getting started guides and usage examples
-- **History**: Project development timeline with video content
-- **Contributing**: Guidelines for community contributions
 
 ## Contributing
 

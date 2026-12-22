@@ -107,7 +107,7 @@
     <section class="strip" aria-label="Project status">
         <div class="strip-inner">
             <div class="stat reveal">
-                <span class="stat-num" data-count="9">9</span>
+                <span class="stat-num" data-count="8">8</span>
                 <span class="stat-label">built-in networks</span>
             </div>
             <div class="stat reveal">
@@ -201,7 +201,7 @@
                     <ul class="net-meta">
                         <li>Ethash, a built-in miner, and stratum for outside miners</li>
                         <li>SNAP sync, with checkpoint bootstrap</li>
-                        <li>Fork 1 EIP set defined; no activation block yet</li>
+                        <li>Wasp EIP set defined; no activation block yet</li>
                     </ul>
                 </article>
 
@@ -239,8 +239,9 @@
                     <p class="net-status">Config shipped · <code>fukuii eth</code></p>
                     <ul class="net-meta">
                         <li>PoS via Engine API, any consensus client</li>
-                        <li>Fork schedule through Osaka and BPO2</li>
-                        <li>Amsterdam ready; mainnet date not yet scheduled</li>
+                        <li>Fork schedule through Osaka and BPO2 in 0.16.0</li>
+                        <li>Amsterdam activates 2027-01-26, 14:40 UTC</li>
+                        <li>0.16.0 does not schedule it: a mainnet node needs 0.17.0 or later before that date</li>
                     </ul>
                 </article>
 
@@ -317,7 +318,7 @@
             <h2 class="section-title">What the client does today.</h2>
             <p class="section-desc">
                 Sync, EVM forks, Engine API, JSON-RPC, verification, and the operational tooling around them —
-                as shipped in the 0.15 release line.
+                as shipped in 0.16.0.
             </p>
 
             <div class="tabs reveal">
@@ -346,7 +347,7 @@
 
                 <div id="panel-evm" class="tabpanel" role="tabpanel" aria-labelledby="tab-evm" hidden>
                     <h3>EVM-compatible through Amsterdam</h3>
-                    <p>Ethereum mainnet's schedule through Osaka and the BPO2 blob fork, and the Amsterdam execution rules of Glamsterdam, active on Sepolia, Platåberget and Hoodi.</p>
+                    <p>Ethereum mainnet's schedule through Osaka and the BPO2 blob fork, and the Amsterdam execution rules of Glamsterdam, active on Sepolia, Platåberget and Hoodi. Mainnet activates Amsterdam on 2027-01-26; fukuii schedules it from 0.17.0.</p>
                     <ul class="bullets bullets--grid">
                         <li>EIP-7928 block-level access lists</li>
                         <li>EIP-7843 SLOTNUM</li>
@@ -359,7 +360,7 @@
                         <li>EIP-7840 / 7892 per-chain blob schedule</li>
                         <li>EIP-4844 blobs · EIP-7685 requests</li>
                     </ul>
-                    <p><strong>Ethereum Classic.</strong> ETC Fork 1 carries the ECIPs Fork 1 draft — EIP-1153, EIP-5656 <code>MCOPY</code>, EIP-6780, EIP-7702 and EIP-1559 with a zero base fee — with no activation block set on ETC or Mordor yet. EIP-3607 applies on every chain.</p>
+                    <p><strong>Ethereum Classic.</strong> Wasp (ECIP-1132, called ETC Fork 1 before 0.16.0) carries EIP-1153, EIP-5656 <code>MCOPY</code>, EIP-6780, EIP-7702 and EIP-1559 with a zero base fee — with no activation block set on ETC or Mordor yet. EIP-3607 applies on every chain.</p>
                     <p><strong>Bogotá</strong>, dormant in releases and switched on only in the Hegotá devnet images: EIP-8141 frame transactions with tracing, EIP-7851, EIP-8151 and EIP-8483.</p>
                 </div>
 
@@ -411,7 +412,7 @@
                     <ul class="bullets">
                         <li><strong>EEST Amsterdam</strong> — required: 26,503 / 26,503 execution-specs blockchain tests replayed through block import, and every accepted block rebuilt by the payload builder</li>
                         <li><strong>Hive</strong> — required: geth and nethermind ↔ fukuii sync both ways, smoke from genesis and on a network, the Engine API suite with invalid-payload rejection, and consume-rlp across the fork schedule including the ETC forks</li>
-                        <li><strong>Also running</strong> — informational: consensus, consume-engine, rpc-compat, graphql, devp2p, the full sharded Hive pass, nightly ethereum/tests across both fork schedules, and the hegota-devnet-0 EEST and Hive fixtures</li>
+                        <li><strong>Also running</strong> — informational: consensus, consume-engine, rpc-compat, graphql, devp2p, the full sharded Hive pass (run by hand before a release), nightly ethereum/tests across both fork schedules, the Hegotá devnet EEST fixtures, the upstream Hive client definition, and BLS on Windows</li>
                     </ul>
                     <p class="callout">Live tiers, waivers and promotion dates: <a href="https://docs.fukuii.com/STATUS/" rel="noopener">Verification Status</a></p>
                 </div>
@@ -504,7 +505,7 @@
                     <ul class="bullets">
                         <li>One unified state layout for ETC and ETH: in-place reorgs, no post-SNAP state copy (spec 018)</li>
                         <li>Mining pool service: stratum shipped in 0.15; NiceHash verification and the separate rewards service next (spec 031)</li>
-                        <li>ETC Fork 1: EIP set defined, activation block to follow; Fork 2 brought in line with the ECIPs draft (specs 032, 034)</li>
+                        <li>Wasp: EIP set defined, activation block to follow; Stinger brought in line with the ECIPs draft (specs 032, 034)</li>
                         <li>Hegotá devnets: frame transactions and post-quantum signatures. hegota-devnet-0 followed to the head; devnet-1 in preparation on its own branch (specs 033, 038). <a href="/post-quantum/">Explained</a></li>
                     </ul>
                 </article>
@@ -746,11 +747,10 @@ cosign verify \
 <pre><code>docker run -d --name fukuii \
   -p 30303:30303/tcp -p 30303:30303/udp \
   -p 127.0.0.1:8546:8546 \
+  -e FUKUII_RPC_INTERFACE=0.0.0.0 \
+  -e JAVA_OPTS=-Dfukuii.network.rpc.http.allow-insecure-bind=true \
   -v fukuii-data:/app/data \
-  ghcr.io/chippr-robotics/fukuii:&lt;version&gt; \
-  -Dconfig.file=/app/conf/etc.conf \
-  -Dfukuii.datadir=/app/data \
-  -Dfukuii.network.rpc.http.interface=0.0.0.0</code></pre>
+  ghcr.io/chippr-robotics/fukuii:&lt;version&gt;</code></pre>
                     </div>
                 </article>
 
@@ -809,7 +809,7 @@ lighthouse bn --network sepolia \
                         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
                     </span>
                     <h3>SRE / production</h3>
-                    <p>Metrics, alerts, runbooks, and rollback.</p>
+                    <p>Metrics, alerts, health endpoints, and incident response.</p>
                 </a>
                 <a class="audience-card glass reveal" href="https://docs.fukuii.com/for-developers/" rel="noopener">
                     <span class="audience-icon">
