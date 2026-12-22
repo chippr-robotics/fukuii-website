@@ -3,6 +3,8 @@
  * Vanilla JS. No deps. Reduced-motion aware.
  * ============================================================ */
 
+import { initDownloads } from './downloads.js';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Theme toggle ---------- */
@@ -124,10 +126,12 @@ function initCountUp() {
     nums.forEach((n) => io.observe(n));
 }
 
-/* ---------- Feature tabs (keyboard-accessible) ---------- */
+/* ---------- Tabs (keyboard-accessible): the features and the download platforms ---------- */
 function initTabs() {
-    const tablist = document.querySelector('.tablist');
-    if (!tablist) return;
+    document.querySelectorAll('.tablist').forEach(initTablist);
+}
+
+function initTablist(tablist) {
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
     const indicator = tablist.querySelector('.tab-indicator');
 
@@ -379,6 +383,7 @@ function boot() {
     initCountUp();
     initTabs();
     initCopy();
+    initDownloads();
     initGlassGlow();
     initHexCanvas();
 }

@@ -38,7 +38,7 @@ jobs:
 
       - name: Run tests
         working-directory: apps/frontend
-        run: npm run test -- --run
+        run: npm test
 
       - name: Build frontend
         working-directory: apps/frontend
