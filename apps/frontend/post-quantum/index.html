@@ -575,7 +575,7 @@
                         <tr>
                             <th scope="row">Node-to-node connections and node identity</th>
                             <td><span class="pq-tag pq-tag--none">Unchanged</span></td>
-                            <td>RLPx and discovery still use secp256k1.</td>
+                            <td>RLPx and discovery still use secp256k1. Ethereum has a draft transport to replace RLPx, QUIC with post-quantum TLS (<a href="https://github.com/ethereum/network-specs/pull/340" rel="noopener">network-specs PR #340</a>), and no adopted specification. Fukuii has not built it.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -601,7 +601,8 @@
                 <article class="card glass reveal">
                     <ul class="bullets pq-list">
                         <li>leanSPHINCS is under audit upstream, and Fukuii's port of its verifier has had no external audit.</li>
-                        <li>Peer connections and node identity still use secp256k1. The pairing curves and KZG commitments Ethereum uses are quantum-breakable too.</li>
+                        <li>Peer connections and node identity still use secp256k1. A replacement transport is an early draft upstream, with nothing adopted for Ethereum and nothing proposed for Ethereum Classic.</li>
+                        <li>The pairing curves and KZG commitments Ethereum uses are quantum-breakable too.</li>
                         <li>Consensus-layer signatures are outside an execution client's scope.</li>
                         <li>The pool does not yet take blob-carrying frame transactions from peers, and the canonical paymaster is not built.</li>
                         <li>On Ethereum Classic, nothing is built beyond refusing the transaction type, and there is no cross-check against core-geth yet.</li>

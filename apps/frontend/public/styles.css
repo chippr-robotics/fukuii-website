@@ -1193,6 +1193,7 @@ a:focus-visible, button:focus-visible {
 .dl-empty a,
 .net-meta a,
 .bullets a,
+.pq-table a,
 .pq-callout a {
     color: var(--accent-2);
     text-decoration: underline;
