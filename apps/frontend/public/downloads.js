@@ -91,6 +91,13 @@ async function loadReleases() {
 
 /* ---------- The latest stable release ---------- */
 
+/* Anywhere on the page that names the current version, such as the hero badge. */
+function renderVersionLabels(release) {
+    document.querySelectorAll('[data-latest-version]').forEach((node) => {
+        node.textContent = `v${release.version}`;
+    });
+}
+
 /* `primary` marks the visitor's own platform. Not .btn-primary: its dark text on the green end of the
  * gradient is hard to read at the size of the detail line, in the light theme most of all. */
 function downloadButton(asset, platform, primary) {
@@ -293,13 +300,16 @@ function showFailure(error) {
 }
 
 export async function initDownloads() {
-    if (!document.getElementById('download')) return;
+    const section = document.getElementById('download');
+    if (!section && !document.querySelector('[data-latest-version]')) return;
     const meta = document.getElementById('dl-latest-meta');
     if (meta) meta.textContent = 'Loading the release list…';
     try {
         const { releases, latestTag, partial } = await loadReleases();
         const latest = pickLatest(releases, latestTag);
         if (!latest) throw new Error('no stable release in the list');
+        renderVersionLabels(latest);
+        if (!section) return;
         renderLatest(latest);
         initVersions(releases);
         if (partial) {
