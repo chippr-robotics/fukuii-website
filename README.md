@@ -4,7 +4,7 @@ This repository contains the official website for the [fukuii](https://github.co
 
 ## About fukuii
 
-fukuii is an EVM execution layer client in Scala 3, an independent continuation of IOHK's Mantis client. It runs Ethereum Classic and Mordor natively on proof of work, with an in-node stratum server for miners, and Ethereum mainnet, Sepolia, Hoodi, Ephemery, Platåberget and hegota-devnet-0 under a consensus client over the Engine API. Full documentation: <https://docs.fukuii.com/>.
+fukuii is an EVM execution layer client in Scala 3, an independent continuation of IOHK's Mantis client. It runs Ethereum Classic and Mordor natively on proof of work, with an in-node stratum server for miners, and Ethereum mainnet, Sepolia, Hoodi, Ephemery and Platåberget under a consensus client over the Engine API. Full documentation: <https://docs.fukuii.com/>.
 
 ## Repository Structure
 
@@ -119,6 +119,7 @@ The website includes the following sections:
 - **Home/Overview**: Introduction to fukuii and its capabilities
 - **Features**: Detailed information about key features
 - **Download**: The latest stable release per platform and a table of recent stable releases, pre-releases and nightly builds, read from the fukuii repository's GitHub releases in the visitor's browser (`apps/frontend/public/downloads.js`, `release-data.js`)
+- **Post-quantum** (`/post-quantum/`, `apps/frontend/post-quantum/index.html`): frame transactions (EIP-8141), leanSPHINCS and ML-DSA explained, with the status of each in the client. A second page: each page is an entry in `apps/frontend/vite.config.js`
 - **Documentation**: Getting started guides and usage examples
 - **History**: Project development timeline with video content
 - **Contributing**: Guidelines for community contributions
