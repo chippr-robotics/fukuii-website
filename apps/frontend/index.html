@@ -38,6 +38,7 @@
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#operations" class="nav-link">Operations</a>
                 <a href="#roadmap" class="nav-link">Roadmap</a>
+                <a href="#download" class="nav-link">Download</a>
                 <a href="#quickstart" class="nav-link">Quick Start</a>
                 <a href="https://docs.fukuii.com/" class="nav-link">Docs</a>
             </nav>
@@ -80,7 +81,11 @@
                 consensus client over the Engine API, EVM-compatible through Amsterdam.
             </p>
             <div class="hero-actions">
-                <a href="#quickstart" class="btn btn-primary">
+                <a href="#download" class="btn btn-primary">
+                    <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                    Download
+                </a>
+                <a href="#quickstart" class="btn btn-secondary">
                     Quick Start
                     <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -521,15 +526,127 @@
         </div>
     </section>
 
+    <!-- Download: filled from GitHub's release list by downloads.js. Without JavaScript, or when GitHub's API
+         does not answer, the links to GitHub Releases below are what is left. -->
+    <section id="download" class="section section--muted">
+        <div class="section-inner">
+            <span class="section-label">Download</span>
+            <h2 class="section-title">Download Fukuii.</h2>
+            <p class="section-desc">
+                The latest stable release for each platform, then every recent build by version. Files are
+                served from <a href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">GitHub Releases</a>,
+                each with its SHA-256.
+            </p>
+
+            <div class="dl-latest glass reveal" id="dl-latest">
+                <div class="dl-latest-head">
+                    <div>
+                        <span class="dl-latest-tag">Latest stable release</span>
+                        <h3 class="dl-latest-version" id="dl-latest-version">Fukuii</h3>
+                        <p class="dl-latest-meta" id="dl-latest-meta" aria-live="polite">Every release and its files are on GitHub:</p>
+                    </div>
+                    <a class="btn btn-ghost dl-notes" id="dl-notes" href="https://github.com/chippr-robotics/fukuii/releases/latest" rel="noopener">
+                        Release notes
+                        <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="dl-buttons" id="dl-buttons">
+                    <a class="btn btn-primary" href="https://github.com/chippr-robotics/fukuii/releases/latest" rel="noopener">
+                        <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                        Latest release on GitHub
+                    </a>
+                </div>
+                <p class="dl-note" id="dl-note"></p>
+                <div class="dl-image" id="dl-image" hidden>
+                    <span class="dl-image-label">Container image</span>
+                    <div class="codeblock">
+                        <button class="copy-btn" type="button" aria-label="Copy code">
+                            <svg class="copy-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+<pre><code id="dl-image-cmd">docker pull ghcr.io/chippr-robotics/fukuii:&lt;version&gt;</code></pre>
+                    </div>
+                </div>
+                <p class="dl-also">
+                    Also from a package manager:
+                    <a href="https://launchpad.net/~chipprbots/+archive/ubuntu/fukuii" rel="noopener"><code>ppa:chipprbots/fukuii</code></a> on Ubuntu,
+                    <a href="https://community.chocolatey.org/packages/fukuii" rel="noopener"><code>choco install fukuii</code></a> on Windows.
+                </p>
+            </div>
+
+            <div class="dl-versions reveal">
+                <div class="dl-versions-head">
+                    <h3 class="dl-subtitle">Specific versions</h3>
+                    <div class="dl-channels" role="group" aria-label="Release channel">
+                        <button class="dl-channel" type="button" data-channel="stable" aria-pressed="true">Stable releases</button>
+                        <button class="dl-channel" type="button" data-channel="prerelease" aria-pressed="false">Pre-releases</button>
+                        <button class="dl-channel" type="button" data-channel="nightly" aria-pressed="false">Nightly builds</button>
+                    </div>
+                </div>
+                <p class="dl-channel-desc" id="dl-channel-desc">Full releases, also published to the PPA, Chocolatey and the container registries.</p>
+
+                <div class="tabs">
+                    <div class="tablist" role="tablist" aria-label="Platform">
+                        <button id="dl-tab-linux" class="tab" role="tab" aria-selected="true" aria-controls="dl-panel-linux" tabindex="0">Linux</button>
+                        <button id="dl-tab-windows" class="tab" role="tab" aria-selected="false" aria-controls="dl-panel-windows" tabindex="-1">Windows</button>
+                        <button id="dl-tab-macos" class="tab" role="tab" aria-selected="false" aria-controls="dl-panel-macos" tabindex="-1">macOS</button>
+                        <button id="dl-tab-other" class="tab" role="tab" aria-selected="false" aria-controls="dl-panel-other" tabindex="-1">Other files</button>
+                        <span class="tab-indicator" aria-hidden="true"></span>
+                    </div>
+                    <div id="dl-panel-linux" class="tabpanel dl-panel" role="tabpanel" aria-labelledby="dl-tab-linux" data-platform="linux">
+                        <p class="dl-empty">The release list loads from GitHub. If it does not, every file is on
+                            <a href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">GitHub Releases</a>.</p>
+                    </div>
+                    <div id="dl-panel-windows" class="tabpanel dl-panel" role="tabpanel" aria-labelledby="dl-tab-windows" data-platform="windows" hidden></div>
+                    <div id="dl-panel-macos" class="tabpanel dl-panel" role="tabpanel" aria-labelledby="dl-tab-macos" data-platform="macos" hidden></div>
+                    <div id="dl-panel-other" class="tabpanel dl-panel" role="tabpanel" aria-labelledby="dl-tab-other" data-platform="other" hidden></div>
+                </div>
+                <div class="dl-more">
+                    <button class="btn btn-secondary" type="button" id="dl-show-older" hidden>Show older releases</button>
+                    <a class="btn btn-ghost" href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">
+                        Every release on GitHub
+                        <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dl-verify reveal">
+                <div class="dl-verify-text">
+                    <h3 class="dl-subtitle">Verify what you downloaded</h3>
+                    <p>
+                        Every release carries <code>SHA256SUMS.txt</code> (under <em>Other files</em>). The
+                        SHA-256 column above is the value GitHub computed for the file it serves; the two
+                        agree. Container images are signed instead: see <a href="#quickstart">Signed container</a>.
+                    </p>
+                </div>
+                <div class="dl-verify-code">
+                    <div class="codeblock">
+                        <button class="copy-btn" type="button" aria-label="Copy code">
+                            <svg class="copy-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+<pre><code># Linux: next to the files you downloaded
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# macOS
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+
+# Windows (PowerShell): compare with the SHA-256 column
+Get-FileHash .\fukuii-&lt;version&gt;.zip -Algorithm SHA256</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Quick start -->
-    <section id="quickstart" class="section section--muted">
+    <section id="quickstart" class="section">
         <div class="section-inner">
             <span class="section-label">Get started</span>
             <h2 class="section-title">Pick your path.</h2>
             <p class="section-desc">
                 Install from a package manager, a release archive, or a signed container. Replace
-                <code>&lt;version&gt;</code> with a release from
-                <a href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">GitHub Releases</a>.
+                <code>&lt;version&gt;</code> with a release from <a href="#download">Download</a>.
             </p>
 
             <div class="quickstart-grid">
@@ -659,7 +776,7 @@ lighthouse bn --network sepolia \
     </section>
 
     <!-- Audience cards -->
-    <section class="section">
+    <section class="section section--muted">
         <div class="section-inner">
             <span class="section-label">Documentation</span>
             <h2 class="section-title">Documentation for every role.</h2>
@@ -749,6 +866,7 @@ lighthouse bn --network sepolia \
                         <li><a href="#features">Features</a></li>
                         <li><a href="#operations">Operations</a></li>
                         <li><a href="#roadmap">Roadmap</a></li>
+                        <li><a href="#download">Download</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">

@@ -1165,3 +1165,219 @@ a:focus-visible, button:focus-visible {
 .tabpanel .bullets + p {
     margin-top: 1.25rem;
 }
+
+/* ====================================================================
+   Download
+   ==================================================================== */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.section-desc a,
+.dl-also a,
+.dl-verify a,
+.dl-empty a {
+    color: var(--accent-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dl-latest { padding: 2.25rem; margin-bottom: 3.5rem; }
+.dl-latest-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+}
+.dl-latest-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+}
+.dl-latest-version {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0.35rem 0 0.25rem;
+}
+.dl-latest-meta { color: var(--text-muted); font-size: 0.92rem; }
+.dl-notes { padding-left: 0; padding-right: 0; }
+
+.dl-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+.dl-button { align-items: center; gap: 0.85rem; padding: 1rem 1.25rem; }
+.dl-button .btn-icon { width: 20px; height: 20px; flex: none; }
+.dl-button--yours {
+    background: var(--accent-soft);
+    border-color: var(--accent-2);
+    box-shadow: var(--shadow-glow);
+}
+.dl-button--yours .btn-icon { color: var(--accent-2); }
+.dl-button-text { display: flex; flex-direction: column; min-width: 0; }
+.dl-button-title { font-size: 1rem; line-height: 1.3; }
+.dl-button-detail { font-size: 0.78rem; font-weight: 500; opacity: 0.85; line-height: 1.4; }
+
+.dl-note { color: var(--text-subtle); font-size: 0.85rem; margin-top: 1rem; max-width: 90ch; }
+.dl-note:empty { display: none; }
+
+.dl-image { margin-top: 1.5rem; }
+.dl-image[hidden] { display: none; }
+/* One line, with the copy button over its end: wrap it and keep the text clear of the button. */
+.dl-image .codeblock pre { white-space: pre-wrap; word-break: break-all; padding-right: 5.75rem; }
+.dl-image-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 0.5rem;
+}
+.dl-also { color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem; }
+.dl-also code,
+.dl-verify p code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+}
+
+.dl-versions { margin-bottom: 3.5rem; }
+.dl-versions-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+.dl-subtitle { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+
+.dl-channels {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-card);
+}
+.dl-channel {
+    padding: 0.45rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.dl-channel:hover { color: var(--text); }
+.dl-channel[aria-pressed="true"] {
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+.dl-channel-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; min-height: 1.5em; }
+
+.dl-panel { padding: 0; }
+.dl-empty { padding: 2rem 2.25rem; margin: 0; }
+.tabpanel .dl-empty { margin-bottom: 0; }
+.dl-table-scroll { overflow-x: auto; }
+.dl-table-scroll:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+
+.dl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+.dl-table th,
+.dl-table td {
+    padding: 0.8rem 1.25rem;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+}
+.dl-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    border-bottom: 1px solid var(--border);
+}
+.dl-table tbody + tbody { border-top: 1px solid var(--border); }
+.dl-table tbody:hover { background: var(--bg-card-strong); }
+.dl-table td { color: var(--text-muted); }
+.dl-release { font-weight: 600; }
+.dl-release a { color: var(--text); }
+.dl-release a:hover { color: var(--accent-2); }
+.dl-published {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-subtle);
+    margin-top: 0.15rem;
+}
+.dl-file a {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent-2);
+    text-decoration: underline;
+    text-decoration-color: var(--gold-soft);
+    text-underline-offset: 3px;
+}
+.dl-file a:hover { text-decoration-color: currentColor; }
+.dl-size { font-variant-numeric: tabular-nums; }
+.dl-sum-btn {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+.dl-sum-btn:hover { border-color: var(--accent-2); color: var(--text); }
+.dl-sum-btn code { font-family: var(--font-mono); font-size: 0.78rem; }
+
+.dl-more {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+}
+.dl-more [hidden] { display: none; }
+
+.dl-verify {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+.dl-verify p { color: var(--text-muted); margin-top: 0.75rem; max-width: 60ch; }
+@media (max-width: 900px) {
+    .dl-verify { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .dl-latest { padding: 1.5rem; }
+    .dl-table th, .dl-table td { padding: 0.7rem 0.9rem; }
+}

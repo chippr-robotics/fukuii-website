@@ -1,0 +1,272 @@
+[
+ {
+  "tag_name": "v0.17.0",
+  "name": "v0.17.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2027-01-05T12:00:00Z",
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/v0.17.0",
+  "assets": [
+   {
+    "name": "fukuii-0.17.0-windows-x64.msi",
+    "size": 269000000,
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-0.17.0-windows-x64.msi"
+   },
+   {
+    "name": "fukuii-0.17.0.tgz",
+    "size": 232000000,
+    "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-0.17.0.tgz"
+   },
+   {
+    "name": "fukuii-0.17.0.zip",
+    "size": 232200000,
+    "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-0.17.0.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.17.0.jar",
+    "size": 245000000,
+    "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-assembly-0.17.0.jar"
+   },
+   {
+    "name": "fukuii-chainspec-schema-0.17.0.json",
+    "size": 21754,
+    "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-chainspec-schema-0.17.0.json"
+   },
+   {
+    "name": "fukuii-image-scan-0.17.0.txt",
+    "size": 71752,
+    "digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-image-scan-0.17.0.txt"
+   },
+   {
+    "name": "fukuii-sbom-0.17.0.json",
+    "size": 421096,
+    "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii-sbom-0.17.0.json"
+   },
+   {
+    "name": "fukuii_0.17.0_all.deb",
+    "size": 226000000,
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/fukuii_0.17.0_all.deb"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 700,
+    "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.17.0/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.13.52",
+  "name": "v0.13.52",
+  "draft": true,
+  "prerelease": true,
+  "published_at": null,
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/untagged-ede1845fa49b1ee819b8",
+  "assets": [
+   {
+    "name": "fukuii-0.13.52.tgz",
+    "size": 234160113,
+    "digest": "sha256:d664ccee3be1dcc7deb73f648836a028b439a7a8b545b48ece33f49249476f4d",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/untagged-ede1845fa49b1ee819b8/fukuii-0.13.52.tgz"
+   },
+   {
+    "name": "fukuii-0.13.52.zip",
+    "size": 234389438,
+    "digest": "sha256:6feee8d5501aea6ae2c069f4ddff632fa9437ebc41ad8b0fe16b7441b12fb24f",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/untagged-ede1845fa49b1ee819b8/fukuii-0.13.52.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.13.52.jar",
+    "size": 241775410,
+    "digest": "sha256:6f92eb8ff60c24f8a290556d1f53e30a8f71c493627733e9fc6d5ade622659de",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/untagged-ede1845fa49b1ee819b8/fukuii-assembly-0.13.52.jar"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 264,
+    "digest": "sha256:5ff6598827287d278e7485aaae667fd2a02a8fa55d6987a50aeb8797c918b4cd",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/untagged-ede1845fa49b1ee819b8/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.16.0",
+  "name": "v0.16.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-21T16:24:41Z",
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/v0.16.0",
+  "assets": [
+   {
+    "name": "fukuii-0.16.0.tgz",
+    "size": 231963457,
+    "digest": "sha256:8a80375dfb2b5ceb23bb243994a6fe34fbd2ad1327c373603e7b70f3fd42bdb4",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-0.16.0.tgz"
+   },
+   {
+    "name": "fukuii-0.16.0.zip",
+    "size": 232182434,
+    "digest": "sha256:6307304f7c0f8166867caeca6bde1ffd594523cf0a301ed693f03b9b50b576d1",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-0.16.0.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.16.0.jar",
+    "size": 244841082,
+    "digest": "sha256:1737f5e2cfe06ef614011645a9562fc71ca7ec736c0317caafb748906666fb61",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-assembly-0.16.0.jar"
+   },
+   {
+    "name": "fukuii-chainspec-schema-0.16.0.json",
+    "size": 21754,
+    "digest": "sha256:8b9a73b35f5100b770fffb0cf3427f3e19b8a5c1340b63e2a135c72678658bf5",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-chainspec-schema-0.16.0.json"
+   },
+   {
+    "name": "fukuii-image-scan-0.16.0.txt",
+    "size": 71752,
+    "digest": "sha256:796e6df63a97eb208def9dfee743d9562477f3c176c396ee59f17a3a4dd9c9f0",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-image-scan-0.16.0.txt"
+   },
+   {
+    "name": "fukuii-sbom-0.16.0.json",
+    "size": 421096,
+    "digest": "sha256:53c94744f7baad3cf76cfdbf431ef18f214da8c104b72f3dab6f870ed4f182aa",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/fukuii-sbom-0.16.0.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 548,
+    "digest": "sha256:9b190e74953ebfd8a84477ed4ed6ac129fdc435760a6f9a9b6384bd191bb4dda",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.16.0/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.15.8",
+  "name": "v0.15.8",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-17T02:44:59Z",
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/v0.15.8",
+  "assets": [
+   {
+    "name": "fukuii-0.15.8.tgz",
+    "size": 226292080,
+    "digest": "sha256:9d1a20184858aed4fddfe90885cb3c36ef0c0c778e5af126cbcb71702e82b1e7",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/fukuii-0.15.8.tgz"
+   },
+   {
+    "name": "fukuii-0.15.8.zip",
+    "size": 226515418,
+    "digest": "sha256:116e296851fa89ad2f88e138fd39320c1e8774d96ecced08b3657a1ff586c69e",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/fukuii-0.15.8.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.15.8.jar",
+    "size": 239142457,
+    "digest": "sha256:8feb786feb62a3042e1fbd7ec2c0051f5e217b221e6f422e13b6f5398620dde9",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/fukuii-assembly-0.15.8.jar"
+   },
+   {
+    "name": "fukuii-chainspec-schema-0.15.8.json",
+    "size": 21826,
+    "digest": "sha256:9621527f03ddd038156dd8413bc93f34ed8f8d36bda03b4955030aed45eb21ec",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/fukuii-chainspec-schema-0.15.8.json"
+   },
+   {
+    "name": "fukuii-sbom-0.15.8.json",
+    "size": 412044,
+    "digest": "sha256:c5703f9d16f53488396b6666caaacafe5930ab3abb87e48a43816000dec36902",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/fukuii-sbom-0.15.8.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 453,
+    "digest": "sha256:7f31e9936402e2c35bf56406dfc71084437eeb689db860dc2fcfb5333f545b86",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.8/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "v0.15.7",
+  "name": "v0.15.7",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-16T13:26:43Z",
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/v0.15.7",
+  "assets": [
+   {
+    "name": "fukuii-0.15.7.tgz",
+    "size": 239039999,
+    "digest": "sha256:6803bf4df882f80a662ef99d066adc731ac363d08ad845ee943a51441360d523",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.7/fukuii-0.15.7.tgz"
+   },
+   {
+    "name": "fukuii-0.15.7.zip",
+    "size": 239277640,
+    "digest": "sha256:7ed4f2894fed308db43cf57331aa120745dc240d87db603bceaa161c5583084e",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.7/fukuii-0.15.7.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.15.7.jar",
+    "size": 246914462,
+    "digest": "sha256:ba53b981582ffa6777b3552c7f4de05cf9378955427db694b52019828859e6fc",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.7/fukuii-assembly-0.15.7.jar"
+   },
+   {
+    "name": "fukuii-chainspec-schema-0.15.7.json",
+    "size": 21826,
+    "digest": "sha256:9621527f03ddd038156dd8413bc93f34ed8f8d36bda03b4955030aed45eb21ec",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.7/fukuii-chainspec-schema-0.15.7.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 363,
+    "digest": "sha256:67930e8c12a7a29dcf5eb791470eb95b56284df4e60c0790ca46c6f8c2ef051c",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/v0.15.7/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "nightly-20261222-8074ab3",
+  "name": "Nightly 20261222",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-22T12:42:31Z",
+  "html_url": "https://github.com/chippr-robotics/fukuii/releases/tag/nightly-20261222-8074ab3",
+  "assets": [
+   {
+    "name": "fukuii-0.16.0-nightly-20261222.zip",
+    "size": 232182462,
+    "digest": "sha256:5dd82e9b66bcd5a654d9970e6d59f865cf86ce0af817738272fb740a75f21664",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/nightly-20261222-8074ab3/fukuii-0.16.0-nightly-20261222.zip"
+   },
+   {
+    "name": "fukuii-assembly-0.16.0-nightly-20261222.jar",
+    "size": 244841113,
+    "digest": "sha256:dfd65079baea5adec89769bbc7edb99b92254e14d91af0f122819bd1ad7915d9",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/nightly-20261222-8074ab3/fukuii-assembly-0.16.0-nightly-20261222.jar"
+   },
+   {
+    "name": "fukuii-sbom-0.16.0-nightly-20261222.json",
+    "size": 421096,
+    "digest": "sha256:53c94744f7baad3cf76cfdbf431ef18f214da8c104b72f3dab6f870ed4f182aa",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/nightly-20261222-8074ab3/fukuii-sbom-0.16.0-nightly-20261222.json"
+   },
+   {
+    "name": "SHA256SUMS",
+    "size": 318,
+    "digest": "sha256:269bbdda2322932dde4086264799e38435c8a1f5fb5e8542b0a5da3e8cfe5159",
+    "browser_download_url": "https://github.com/chippr-robotics/fukuii/releases/download/nightly-20261222-8074ab3/SHA256SUMS"
+   }
+  ]
+ }
+]

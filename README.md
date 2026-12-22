@@ -118,7 +118,7 @@ The website includes the following sections:
 
 - **Home/Overview**: Introduction to fukuii and its capabilities
 - **Features**: Detailed information about key features
-- **Download**: Links to releases and installation instructions
+- **Download**: The latest stable release per platform and a table of recent stable releases, pre-releases and nightly builds, read from the fukuii repository's GitHub releases in the visitor's browser (`apps/frontend/public/downloads.js`, `release-data.js`)
 - **Documentation**: Getting started guides and usage examples
 - **History**: Project development timeline with video content
 - **Contributing**: Guidelines for community contributions
