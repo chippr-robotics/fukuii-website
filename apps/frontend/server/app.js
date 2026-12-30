@@ -3,14 +3,17 @@
 import { createServer } from 'node:http';
 
 import { buildIssue, parseReport } from '../public/issue-report.js';
+import { throughCloudflare } from './cloudflare.js';
 
 const MAX_BODY_BYTES = 128 * 1024;
 const HOUR_MS = 60 * 60 * 1000;
 
 /** The visitor's address for rate limiting. Cloud Run appends the address it saw to X-Forwarded-For, so only the
- *  last entry can be believed. An IPv6 visitor usually has a whole /64, so that is what counts as one. */
-export function clientKey(forwardedFor, peer) {
-    const address = (forwardedFor || '').split(',').pop().trim() || peer || 'unknown';
+ *  last entry can be believed. When that is Cloudflare, `connectingIp` (CF-Connecting-IP) names the visitor. An IPv6
+ *  visitor usually has a whole /64, so that is what counts as one. */
+export function clientKey(forwardedFor, peer, connectingIp) {
+    const seen = (forwardedFor || '').split(',').pop().trim() || peer || 'unknown';
+    const address = throughCloudflare(seen, connectingIp);
     if (!address.includes(':') || address.includes('.')) return address;
     const [head, tail] = address.split('::');
     const groups = head ? head.split(':') : [];
@@ -68,7 +71,8 @@ export function createApp({ createIssue, allow, log = console.error }) {
         // A field people cannot see, which form-filling bots complete.
         if (input.website) return [400, { error: 'rejected' }];
         if (!createIssue) return [503, { error: 'not_configured' }];
-        if (!allow(clientKey(request.headers['x-forwarded-for'], request.socket.remoteAddress))) {
+        const { 'x-forwarded-for': forwardedFor, 'cf-connecting-ip': connectingIp } = request.headers;
+        if (!allow(clientKey(forwardedFor, request.socket.remoteAddress, connectingIp))) {
             return [429, { error: 'rate_limited' }];
         }
         try {
