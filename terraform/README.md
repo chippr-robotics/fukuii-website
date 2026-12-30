@@ -105,7 +105,18 @@ still works, but hands the visitor to GitHub's own form with the report filled i
 
 4. Set `issue_app_id` in `terraform.tfvars` and run `terraform apply`.
 
-To turn the form's filing off, for example during a spam wave, set `issue_app_id = ""` and apply again.
+   fukuii.com itself is the Cloud Run service `fukuii-primary` in `us-central1`, which a Cloud Build trigger updates
+   on every merge and this Terraform does not manage. There, the same is done with:
+
+   ```bash
+   gcloud secrets add-iam-policy-binding fukuii-website-issue-app-key --role roles/secretmanager.secretAccessor \
+     --member serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com
+   gcloud run services update fukuii-primary --region us-central1 --update-env-vars GITHUB_APP_ID=APP_ID \
+     --update-secrets GITHUB_APP_PRIVATE_KEY=fukuii-website-issue-app-key:latest
+   ```
+
+To turn the form's filing off, for example during a spam wave, set `issue_app_id = ""` and apply again. On
+`fukuii-primary`: `gcloud run services update fukuii-primary --region us-central1 --remove-env-vars GITHUB_APP_ID`.
 
 ## Updating the Deployment
 

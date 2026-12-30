@@ -71,6 +71,24 @@ test('a visitor is the address the proxy added, not one they sent', () => {
     assert.notEqual(clientKey('2001:db8:0:1::5'), clientKey('2001:db8:0:2::5'));
 });
 
+test('behind Cloudflare, a visitor is the address Cloudflare names', () => {
+    const cf4 = '1.1.1.1, 172.71.10.20';
+    assert.equal(clientKey(cf4, '127.0.0.1', '203.0.113.9'), '203.0.113.9');
+    assert.equal(clientKey('2606:4700:10::5', '127.0.0.1', '2001:db8:0:1::5'), clientKey('2001:db8:0:1::9'));
+    // Sent straight to the service, or with something that is no address, the header says nothing.
+    assert.equal(clientKey('198.51.100.7', '127.0.0.1', '203.0.113.9'), '198.51.100.7');
+    assert.equal(clientKey(cf4, '127.0.0.1', 'someone'), '172.71.10.20');
+    assert.equal(clientKey(cf4, '127.0.0.1'), '172.71.10.20');
+});
+
+test('one visitor behind Cloudflare does not use up the limit of another', async () => {
+    const { post } = await start({ allow: rateLimiter({ perClient: 1, total: 10 }) });
+    const from = (ip) => ({ 'X-Forwarded-For': `${ip}, 172.71.10.20`, 'CF-Connecting-IP': ip });
+    assert.equal((await post(valid, from('203.0.113.9'))).status, 201);
+    assert.equal((await post(valid, from('203.0.113.9'))).status, 429);
+    assert.equal((await post(valid, from('203.0.113.10'))).status, 201);
+});
+
 test('signs in as the App, asks for issues on one repository, and reuses the token', async () => {
     const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
     const calls = [];
