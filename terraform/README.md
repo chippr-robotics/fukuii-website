@@ -88,6 +88,25 @@ Or retrieve it anytime with:
 gcloud run services describe fukuii-website --region=us-central1 --format='value(status.url)'
 ```
 
+## Report form
+
+The form at `/report/` files issues in `chippr-robotics/fukuii` as a GitHub App. Until the App is set up, the form
+still works, but hands the visitor to GitHub's own form with the report filled in, which needs a GitHub account.
+
+1. In the `chippr-robotics` organization, create a GitHub App with one repository permission, **Issues: read and
+   write**, and no webhook. Note its App ID and generate a private key.
+2. Install the App on `chippr-robotics/fukuii` only.
+3. Store the key in Secret Manager, then delete the downloaded file:
+
+   ```bash
+   gcloud services enable secretmanager.googleapis.com
+   gcloud secrets create fukuii-website-issue-app-key --data-file=downloaded-key.pem
+   ```
+
+4. Set `issue_app_id` in `terraform.tfvars` and run `terraform apply`.
+
+To turn the form's filing off, for example during a spam wave, set `issue_app_id = ""` and apply again.
+
 ## Updating the Deployment
 
 ### Option 1: Deploy Specific Image Tag

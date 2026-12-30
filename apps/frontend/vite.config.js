@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         postQuantum: resolve(import.meta.dirname, 'post-quantum/index.html'),
+        report: resolve(import.meta.dirname, 'report/index.html'),
       },
     },
   },

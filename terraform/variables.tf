@@ -50,3 +50,15 @@ variable "memory" {
   type        = string
   default     = "512Mi"
 }
+
+variable "issue_app_id" {
+  description = "ID of the GitHub App that files reports from the website's form. Empty: the form points visitors to GitHub"
+  type        = string
+  default     = ""
+}
+
+variable "issue_app_key_secret" {
+  description = "Secret Manager secret that holds the GitHub App's private key (PEM). Required with issue_app_id"
+  type        = string
+  default     = "fukuii-website-issue-app-key"
+}

@@ -1690,3 +1690,63 @@ a:focus-visible, button:focus-visible {
 .pq-tag--devnet, .pq-tag--draft { border-color: var(--accent-2); color: var(--text); background: var(--gold-soft); }
 
 .pq-list { gap: 0.8rem; }
+
+/* ====================================================================
+   Report page
+   ==================================================================== */
+
+.report-inner { max-width: 760px; }
+.report-inner .section-desc a, .report-inner .callout a, .report-form a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+    text-underline-offset: 3px;
+}
+.report-form { padding: 2.25rem; margin-top: 2rem; }
+.report-form[hidden], .report-field[hidden], .report-status[hidden] { display: none; }
+.report-field { border: 0; margin-bottom: 1.5rem; min-width: 0; }
+.report-field > label, .report-field > legend { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.report-optional { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+.report-hint { color: var(--text-muted); font-size: 0.87rem; margin-bottom: 0.5rem; }
+.report-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
+.report-kinds { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.report-kinds label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.report-kinds input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+
+.report-field input[type="text"], .report-field select, .report-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--rad-sm);
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    /* Below 16px, iOS zooms the page when a field takes focus. */
+    font-size: 1rem;
+}
+.report-field textarea { resize: vertical; }
+.report-field .report-mono { font-family: var(--font-mono); }
+.report-field ::placeholder { color: var(--text-subtle); }
+.report-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.report-field [aria-invalid="true"] { border-color: var(--report-error); }
+
+.report-form { --report-error: #ff9d85; }
+[data-theme="light"] .report-form { --report-error: #a8321a; }
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .report-form { --report-error: #a8321a; }
+}
+.report-error { color: var(--report-error); font-size: 0.87rem; margin-top: 0.4rem; }
+.report-error:empty { display: none; }
+.report-trap { position: absolute; left: -9999px; }
+
+.report-status { margin-top: 1.25rem; padding: 0.85rem 1rem; border-left: 2px solid var(--accent-2); background: var(--gold-soft); }
+.report-status--ok { border-color: var(--accent); background: var(--accent-soft); }
+.report-status--error { border-color: var(--report-error); }
+/* Not the .btn-primary gradient: its dark text is hard to read on the green end. */
+.report-form .btn { background: var(--text); color: var(--bg); font-family: inherit; }
+.report-form .btn:disabled { opacity: 0.6; cursor: progress; }
+
+@media (max-width: 600px) {
+    .report-form { padding: 1.5rem 1.25rem; }
+    .report-row { grid-template-columns: 1fr; }
+}

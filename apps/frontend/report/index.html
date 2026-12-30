@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an issue — Fukuii</title>
+    <meta name="description" content="Report a bug, ask a question or suggest a feature for the Fukuii client. No GitHub account needed.">
+    <meta name="theme-color" content="#1a1f16" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)">
+
+    <meta property="og:title" content="Report an issue — Fukuii">
+    <meta property="og:description" content="Report a bug, ask a question or suggest a feature for the Fukuii client. No GitHub account needed.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/fukuii-logo-cute.png">
+
+    <link rel="icon" type="image/png" href="/fukuii-hex-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="nav" role="banner">
+        <div class="nav-inner">
+            <a href="/" class="logo" aria-label="Fukuii home">
+                <img src="/fukuii-logo-cute.png" alt="" class="logo-image" width="40" height="40">
+                <span class="logo-text">Fukuii</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/#what" class="nav-link">What</a>
+                <a href="/#networks" class="nav-link">Networks</a>
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/#operations" class="nav-link">Operations</a>
+                <a href="/#roadmap" class="nav-link">Roadmap</a>
+                <a href="/#download" class="nav-link">Download</a>
+                <a href="/post-quantum/" class="nav-link">Post-quantum</a>
+                <a href="/#quickstart" class="nav-link">Quick Start</a>
+                <a href="https://docs.fukuii.com/" class="nav-link">Docs</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="https://github.com/chippr-robotics/fukuii" class="nav-cta" rel="noopener">
+                    <svg aria-hidden="true" class="btn-icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <section class="section report-intro">
+        <div class="section-inner report-inner">
+            <span class="section-label">Report</span>
+            <h1 class="section-title">Tell us what you&nbsp;see.</h1>
+            <p class="section-desc">
+                Report a bug, ask a question or suggest a feature. You do not need a GitHub account. Check the
+                <a href="https://docs.fukuii.com/runbooks/known-issues/" rel="noopener">known issues</a> first.
+            </p>
+            <p class="callout">
+                <strong>Your report is public.</strong> It becomes an issue in our GitHub repository. Leave out private
+                keys, passwords, IP addresses and anything else you would not publish. Found a security
+                vulnerability? <a href="https://github.com/chippr-robotics/fukuii/security/advisories/new" rel="noopener">Report
+                it privately</a> or email <a href="mailto:Howdy@fukuii.com">Howdy@fukuii.com</a> instead.
+            </p>
+            <noscript>
+                <p class="callout">This form needs JavaScript. You can
+                <a href="https://github.com/chippr-robotics/fukuii/issues/new">open an issue on GitHub</a> or email us.</p>
+            </noscript>
+
+            <form id="report-form" class="report-form glass" novalidate hidden>
+                <fieldset class="report-field">
+                    <legend>What kind of report is it?</legend>
+                    <div class="report-kinds">
+                        <label><input type="radio" name="kind" value="bug" checked> Bug</label>
+                        <label><input type="radio" name="kind" value="feature"> Feature request</label>
+                        <label><input type="radio" name="kind" value="question"> Question</label>
+                    </div>
+                    <p class="report-error" data-error-for="kind"></p>
+                </fieldset>
+                <div class="report-field">
+                    <label for="report-title">Summary</label>
+                    <p class="report-hint" id="report-title-hint">One line, for example “Mordor sync stops after a restart”.</p>
+                    <input id="report-title" name="title" aria-describedby="report-title-hint report-title-error" type="text" maxlength="120" required>
+                    <p class="report-error" id="report-title-error" data-error-for="title"></p>
+                </div>
+                <div class="report-field">
+                    <label for="report-description">Description</label>
+                    <p class="report-hint" id="report-description-hint">What happened, and what did you expect?</p>
+                    <textarea id="report-description" name="description" aria-describedby="report-description-hint report-description-error" rows="7" maxlength="8000" required></textarea>
+                    <p class="report-error" id="report-description-error" data-error-for="description"></p>
+                </div>
+                <div class="report-field" id="report-steps-field">
+                    <label for="report-steps">Steps to reproduce <span class="report-optional">optional</span></label>
+                    <textarea id="report-steps" name="steps" aria-describedby="report-steps-error" rows="4" maxlength="4000"></textarea>
+                    <p class="report-error" id="report-steps-error" data-error-for="steps"></p>
+                </div>
+                <div class="report-row">
+                <div class="report-field">
+                    <label for="report-network">Network <span class="report-optional">optional</span></label>
+                    <select id="report-network" name="network" aria-describedby="report-network-error">
+                        <option value="">Choose…</option>
+                        <option>Ethereum Classic</option>
+                        <option>Mordor</option>
+                        <option>Ethereum mainnet</option>
+                        <option>Sepolia</option>
+                        <option>Hoodi</option>
+                        <option>Platåberget</option>
+                        <option>Ephemery</option>
+                        <option>Private or custom</option>
+                        <option>Not network-specific</option>
+                    </select>
+                    <p class="report-error" id="report-network-error" data-error-for="network"></p>
+                </div>
+                <div class="report-field">
+                    <label for="report-version">Fukuii version <span class="report-optional">optional</span></label>
+                    <input id="report-version" name="version" aria-describedby="report-version-error" type="text" maxlength="80" placeholder="0.16.0">
+                    <p class="report-error" id="report-version-error" data-error-for="version"></p>
+                </div>
+                </div>
+                <div class="report-field">
+                    <label for="report-environment">Operating system and install method <span class="report-optional">optional</span></label>
+                    <input id="report-environment" name="environment" aria-describedby="report-environment-error" type="text" maxlength="200" placeholder="Ubuntu 24.04, Docker image">
+                    <p class="report-error" id="report-environment-error" data-error-for="environment"></p>
+                </div>
+                <div class="report-field">
+                    <label for="report-logs">Logs <span class="report-optional">optional</span></label>
+                    <p class="report-hint" id="report-logs-hint">The lines around the problem. Remove addresses and keys first.</p>
+                    <textarea id="report-logs" name="logs" aria-describedby="report-logs-hint report-logs-error" class="report-mono" rows="6" maxlength="20000" spellcheck="false"></textarea>
+                    <p class="report-error" id="report-logs-error" data-error-for="logs"></p>
+                </div>
+                <div class="report-field">
+                    <label for="report-github">Your GitHub username <span class="report-optional">optional</span></label>
+                    <p class="report-hint" id="report-github-hint">Only if you have one. It is shown on the issue.</p>
+                    <input id="report-github" name="github" aria-describedby="report-github-hint report-github-error" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false">
+                    <p class="report-error" id="report-github-error" data-error-for="github"></p>
+                </div>
+                <div class="report-trap" aria-hidden="true">
+                    <label for="report-website">Leave this empty</label>
+                    <input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button id="report-submit" class="btn btn-primary" type="submit">Send the report</button>
+                <p id="report-status" role="status" hidden></p>
+            </form>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/" class="logo" aria-label="Fukuii home">
+                        <img src="/fukuii-logo-cute.png" alt="" class="logo-image" width="40" height="40">
+                        <span class="logo-text">Fukuii</span>
+                    </a>
+                    <p>EVM execution layer client for Ethereum Classic and Ethereum, in Scala 3.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Project</h4>
+                    <ul>
+                        <li><a href="/#what">What is Fukuii?</a></li>
+                        <li><a href="/#networks">Networks</a></li>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#operations">Operations</a></li>
+                        <li><a href="/#roadmap">Roadmap</a></li>
+                        <li><a href="/#download">Download</a></li>
+                        <li><a href="/post-quantum/">Post-quantum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Docs</h4>
+                    <ul>
+                        <li><a href="https://docs.fukuii.com/" rel="noopener">Documentation</a></li>
+                        <li><a href="https://docs.fukuii.com/getting-started/" rel="noopener">Getting started</a></li>
+                        <li><a href="https://docs.fukuii.com/for-developers/" rel="noopener">Developers</a></li>
+                        <li><a href="https://docs.fukuii.com/for-operators/" rel="noopener">Operators</a></li>
+                        <li><a href="https://docs.fukuii.com/STATUS/" rel="noopener">Verification status</a></li>
+                        <li><a href="https://docs.fukuii.com/blog/" rel="noopener">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://github.com/chippr-robotics/fukuii" rel="noopener">GitHub</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/issues" rel="noopener">Issues</a></li>
+                        <li><a href="/report/">Report an issue</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/discussions" rel="noopener">Discussions</a></li>
+                        <li><a href="https://github.com/chippr-robotics/fukuii/releases" rel="noopener">Releases</a></li>
+                        <li><a href="mailto:Howdy@fukuii.com">Howdy@fukuii.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    © 2026 <a href="https://chipprbots.com" rel="noopener">Chippr Robotics LLC</a>.
+                    Apache 2.0 · Forked from Mantis (IOHK) · package <code>com.chipprbots</code>
+                </p>
+                <div class="footer-social">
+                    <a href="https://github.com/chippr-robotics/fukuii" aria-label="GitHub repository" rel="noopener">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js" type="module"></script>
+    <script src="/report.js" type="module"></script>
+</body>
+</html>

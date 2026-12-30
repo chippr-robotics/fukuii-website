@@ -36,13 +36,20 @@ apps/frontend/
 ├── index.html              # Home page
 ├── post-quantum/
 │   └── index.html          # Post-quantum explainer, served at /post-quantum/
+├── report/
+│   └── index.html          # Report form, served at /report/
+├── server/                 # The form's API, run beside nginx in the container
 ├── public/                 # Copied to dist/ as it is
 │   ├── styles.css          # All page styles
 │   ├── script.js           # Navigation, theme, reveal and copy buttons
 │   ├── release-data.js     # Turns GitHub release JSON into the download model
-│   └── downloads.js        # Renders the download section and the version badge
+│   ├── downloads.js        # Renders the download section and the version badge
+│   ├── issue-report.js     # Checks a report and formats it as an issue; the page and the server share it
+│   └── report.js           # The report form
 ├── tests/
+│   ├── issue-report.test.js
 │   ├── release-data.test.js
+│   ├── server.test.js
 │   └── releases.fixture.json
 ├── vite.config.js          # One build entry per page
 ├── eslint.config.js
@@ -62,6 +69,21 @@ apps/frontend/
 The download section and the hero's version badge read the fukuii repository's releases from the GitHub API in the
 visitor's browser. `public/release-data.js` holds the logic and has no DOM access, so `tests/release-data.test.js`
 tests it against `tests/releases.fixture.json`.
+
+## Report form
+
+`/report/` posts to `/api/issues`, which nginx passes to `server/`: a Node server with no dependencies that files the
+report in `chippr-robotics/fukuii` as a GitHub App. Setting the App up is in
+[`terraform/README.md`](../../terraform/README.md#report-form).
+
+- **Configuration**: `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` (PEM). Without them the API answers 503, and the page
+  offers GitHub's own form, filled in. It does the same for any other failure. `npm run dev` has no API, so there the
+  form always takes this path.
+- **Abuse**: 3 reports an hour per visitor and 20 in total, counted in each container instance, so with more instances
+  the totals are higher. There is a hidden field for bots and no CAPTCHA. The visitor's address is the last entry of
+  `X-Forwarded-For`, which is right for Cloud Run reached directly; behind another proxy or CDN, every visitor would
+  share that proxy's address and `clientKey` in `server/app.js` has to change.
+- **Text**: a visitor's text is quoted, and cannot mention people, embed images or add HTML.
 
 ## Docker
 
